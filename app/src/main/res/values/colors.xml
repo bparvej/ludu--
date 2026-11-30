@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Theme Colors -->
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#FFD700</color>
+
+    <color name="bg_main">#1E1B2E</color>
+    <color name="bg_card">#2D2845</color>
+    <color name="bg_board_border">#3D355C</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0AEC2</color>
+
+    <!-- Ludo Player Colors -->
+    <!-- Red -->
+    <color name="ludu_red">#E53935</color>
+    <color name="ludu_red_dark">#B71C1C</color>
+    <color name="ludu_red_light">#FFCDD2</color>
+    <color name="ludu_red_path">#FFEEEF</color>
+
+    <!-- Green -->
+    <color name="ludu_green">#4CAF50</color>
+    <color name="ludu_green_dark">#1B5E20</color>
+    <color name="ludu_green_light">#C8E6C9</color>
+    <color name="ludu_green_path">#E8F5E9</color>
+
+    <!-- Yellow -->
+    <color name="ludu_yellow">#FBC02D</color>
+    <color name="ludu_yellow_dark">#F57F17</color>
+    <color name="ludu_yellow_light">#FFF9C4</color>
+    <color name="ludu_yellow_path">#FFFDE7</color>
+
+    <!-- Blue -->
+    <color name="ludu_blue">#1E88E5</color>
+    <color name="ludu_blue_dark">#0D47A1</color>
+    <color name="ludu_blue_light">#BBDEFB</color>
+    <color name="ludu_blue_path">#E3F2FD</color>
+
+    <!-- Neutral Board Colors -->
+    <color name="board_cell_bg">#FFFFFF</color>
+    <color name="board_grid_line">#D1D1D1</color>
+    <color name="board_safe_star">#FFB300</color>
+
+    <!-- Buttons -->
+    <color name="btn_play_bg">#4CAF50</color>
+    <color name="btn_play_pressed">#388E3C</color>
+    <color name="btn_vs_computer_bg">#2196F3</color>
+    <color name="btn_settings_bg">#FF9800</color>
+
+    <!-- Dialogs -->
+    <color name="dialog_bg">#252136</color>
+    <color name="gold">#FFD700</color>
+</resources>

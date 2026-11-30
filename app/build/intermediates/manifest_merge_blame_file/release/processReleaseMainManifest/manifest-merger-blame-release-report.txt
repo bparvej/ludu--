@@ -1,0 +1,547 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.ludubhai.game"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Permissions -->
+12    <uses-permission android:name="android.permission.VIBRATE" />
+12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:5-66
+12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:22-63
+13    <uses-permission android:name="android.permission.INTERNET" />
+13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:5-67
+13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:22-64
+14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:5-79
+14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:22-76
+15    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+15-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:5-79
+15-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:22-76
+16    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+16-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:27:5-82
+16-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:27:22-79
+17    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+17-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:28:5-88
+17-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:28:22-85
+18    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" /> <!-- Android package visibility setting -->
+18-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:29:5-83
+18-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:29:22-80
+19    <queries>
+19-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:35:5-51:15
+20
+21        <!-- For browser content -->
+22        <intent>
+22-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:38:9-44:18
+23            <action android:name="android.intent.action.VIEW" />
+23-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:39:13-65
+23-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:39:21-62
+24
+25            <category android:name="android.intent.category.BROWSABLE" />
+25-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:41:13-74
+25-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:41:23-71
+26
+27            <data android:scheme="https" />
+27-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:43:13-44
+27-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:43:19-41
+28        </intent>
+29        <!-- End of browser content -->
+30        <!-- For CustomTabsService -->
+31        <intent>
+31-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:47:9-49:18
+32            <action android:name="android.support.customtabs.action.CustomTabsService" />
+32-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:48:13-90
+32-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:48:21-87
+33        </intent>
+34        <!-- End of CustomTabsService -->
+35    </queries>
+36
+37    <uses-permission android:name="android.permission.WAKE_LOCK" />
+37-->[com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:\Users\parvej\.gradle\caches\transforms-4\191f69fdb47157dcc54c2f04803c79cc\transformed\jetified-play-services-measurement-sdk-api-20.1.2\AndroidManifest.xml:25:5-68
+37-->[com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:\Users\parvej\.gradle\caches\transforms-4\191f69fdb47157dcc54c2f04803c79cc\transformed\jetified-play-services-measurement-sdk-api-20.1.2\AndroidManifest.xml:25:22-65
+38    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+38-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:28:5-77
+38-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:28:22-74
+39
+40    <permission
+40-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+41        android:name="com.ludubhai.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+41-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+42        android:protectionLevel="signature" />
+42-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+43
+44    <uses-permission android:name="com.ludubhai.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+44-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+44-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+45
+46    <application
+46-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:5-77:19
+47        android:allowBackup="true"
+47-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-35
+48        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+48-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+49        android:extractNativeLibs="true"
+50        android:icon="@mipmap/ic_launcher"
+50-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:12:9-43
+51        android:label="@string/app_name"
+51-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:13:9-41
+52        android:roundIcon="@mipmap/ic_launcher_round"
+52-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:14:9-54
+53        android:supportsRtl="true"
+53-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:15:9-35
+54        android:theme="@style/Theme.LuduBhai" >
+54-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:16:9-46
+55
+56        <!-- Sample AdMob App ID for development scope -->
+57        <meta-data
+57-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:19:9-21:70
+58            android:name="com.google.android.gms.ads.APPLICATION_ID"
+58-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:20:13-69
+59            android:value="ca-app-pub-3940256099942544~3347511713" />
+59-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:21:13-67
+60
+61        <!-- Splash Screen Activity (Launcher) -->
+62        <activity
+62-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:24:9-33:20
+63            android:name="com.ludubhai.game.ui.SplashActivity"
+63-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:25:13-46
+64            android:exported="true"
+64-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:26:13-36
+65            android:screenOrientation="portrait"
+65-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:27:13-49
+66            android:theme="@style/Theme.LuduBhai.NoActionBar" >
+66-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:28:13-62
+67            <intent-filter>
+67-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:13-32:29
+68                <action android:name="android.intent.action.MAIN" />
+68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:17-69
+68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:25-66
+69
+70                <category android:name="android.intent.category.LAUNCHER" />
+70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:17-77
+70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:27-74
+71            </intent-filter>
+72        </activity>
+73
+74        <!-- Home Activity -->
+75        <activity
+75-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:36:9-40:65
+76            android:name="com.ludubhai.game.ui.HomeActivity"
+76-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:37:13-44
+77            android:exported="false"
+77-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:38:13-37
+78            android:screenOrientation="portrait"
+78-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:39:13-49
+79            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+79-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:40:13-62
+80
+81        <!-- Player Selection Activity -->
+82        <activity
+82-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:43:9-47:65
+83            android:name="com.ludubhai.game.ui.PlayerSelectionActivity"
+83-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:44:13-55
+84            android:exported="false"
+84-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:45:13-37
+85            android:screenOrientation="portrait"
+85-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:46:13-49
+86            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+86-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:47:13-62
+87
+88        <!-- Game Activity -->
+89        <activity
+89-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:50:9-54:65
+90            android:name="com.ludubhai.game.ui.GameActivity"
+90-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:51:13-44
+91            android:exported="false"
+91-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:52:13-37
+92            android:screenOrientation="portrait"
+92-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:53:13-49
+93            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+93-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:54:13-62
+94
+95        <!-- Settings Activity -->
+96        <activity
+96-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:57:9-61:65
+97            android:name="com.ludubhai.game.ui.SettingsActivity"
+97-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:58:13-48
+98            android:exported="false"
+98-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:59:13-37
+99            android:screenOrientation="portrait"
+99-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:60:13-49
+100            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+100-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:61:13-62
+101
+102        <!-- Rules Activity -->
+103        <activity
+103-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:64:9-68:65
+104            android:name="com.ludubhai.game.ui.RulesActivity"
+104-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:65:13-45
+105            android:exported="false"
+105-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:66:13-37
+106            android:screenOrientation="portrait"
+106-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:67:13-49
+107            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+107-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:68:13-62
+108
+109        <!-- About Activity -->
+110        <activity
+110-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:71:9-75:65
+111            android:name="com.ludubhai.game.ui.AboutActivity"
+111-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:72:13-45
+112            android:exported="false"
+112-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:73:13-37
+113            android:screenOrientation="portrait"
+113-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:74:13-49
+114            android:theme="@style/Theme.LuduBhai.NoActionBar" />
+114-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:75:13-62
+115
+116        <!-- Include the AdActivity and InAppPurchaseActivity configChanges and themes. -->
+117        <activity
+117-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:56:9-61:43
+118            android:name="com.google.android.gms.ads.AdActivity"
+118-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:57:13-65
+119            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+119-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:58:13-122
+120            android:exported="false"
+120-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:59:13-37
+121            android:theme="@android:style/Theme.Translucent" />
+121-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:60:13-61
+122
+123        <provider
+123-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:63:9-68:43
+124            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+124-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:64:13-76
+125            android:authorities="com.ludubhai.game.mobileadsinitprovider"
+125-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:65:13-73
+126            android:exported="false"
+126-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:66:13-37
+127            android:initOrder="100" />
+127-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:67:13-36
+128
+129        <service
+129-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:70:9-74:43
+130            android:name="com.google.android.gms.ads.AdService"
+130-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:71:13-64
+131            android:enabled="true"
+131-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:72:13-35
+132            android:exported="false" />
+132-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:73:13-37
+133
+134        <activity
+134-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:76:9-80:43
+135            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+135-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:77:13-82
+136            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+136-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:78:13-122
+137            android:exported="false" />
+137-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:79:13-37
+138        <activity
+138-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:81:9-88:43
+139            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
+139-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:82:13-82
+140            android:excludeFromRecents="true"
+140-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:83:13-46
+141            android:exported="false"
+141-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:84:13-37
+142            android:launchMode="singleTask"
+142-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:85:13-44
+143            android:taskAffinity=""
+143-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:86:13-36
+144            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+144-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:87:13-72
+145
+146        <property
+146-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:90:9-92:62
+147            android:name="android.adservices.AD_SERVICES_CONFIG"
+147-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:91:13-65
+148            android:resource="@xml/gma_ad_services_config" />
+148-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:92:13-59
+149
+150        <activity
+150-->[com.google.android.gms:play-services-base:18.0.0] C:\Users\parvej\.gradle\caches\transforms-4\4b8afb9e08a027c5dff4244c1f674a4b\transformed\jetified-play-services-base-18.0.0\AndroidManifest.xml:20:9-22:45
+151            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+151-->[com.google.android.gms:play-services-base:18.0.0] C:\Users\parvej\.gradle\caches\transforms-4\4b8afb9e08a027c5dff4244c1f674a4b\transformed\jetified-play-services-base-18.0.0\AndroidManifest.xml:20:19-85
+152            android:exported="false"
+152-->[com.google.android.gms:play-services-base:18.0.0] C:\Users\parvej\.gradle\caches\transforms-4\4b8afb9e08a027c5dff4244c1f674a4b\transformed\jetified-play-services-base-18.0.0\AndroidManifest.xml:22:19-43
+153            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+153-->[com.google.android.gms:play-services-base:18.0.0] C:\Users\parvej\.gradle\caches\transforms-4\4b8afb9e08a027c5dff4244c1f674a4b\transformed\jetified-play-services-base-18.0.0\AndroidManifest.xml:21:19-78
+154
+155        <meta-data
+155-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\parvej\.gradle\caches\transforms-4\555cbd929d5a87aedc11a5a3549b110e\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:21:9-23:69
+156            android:name="com.google.android.gms.version"
+156-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\parvej\.gradle\caches\transforms-4\555cbd929d5a87aedc11a5a3549b110e\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:22:13-58
+157            android:value="@integer/google_play_services_version" />
+157-->[com.google.android.gms:play-services-basement:18.2.0] C:\Users\parvej\.gradle\caches\transforms-4\555cbd929d5a87aedc11a5a3549b110e\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:23:13-66
+158
+159        <provider
+159-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+160            android:name="androidx.startup.InitializationProvider"
+160-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+161            android:authorities="com.ludubhai.game.androidx-startup"
+161-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+162            android:exported="false" >
+162-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+163            <meta-data
+163-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+164                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+164-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+165                android:value="androidx.startup" />
+165-->[androidx.emoji2:emoji2:1.2.0] C:\Users\parvej\.gradle\caches\transforms-4\ff5364a924633a5302f9ce9723979915\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+166            <meta-data
+166-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:36:13-38:52
+167                android:name="androidx.work.WorkManagerInitializer"
+167-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:37:17-68
+168                android:value="androidx.startup" />
+168-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:38:17-49
+169            <meta-data
+169-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\parvej\.gradle\caches\transforms-4\0ebaf2ef63efca72f0462dcc47fbdea9\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+170                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+170-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\parvej\.gradle\caches\transforms-4\0ebaf2ef63efca72f0462dcc47fbdea9\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+171                android:value="androidx.startup" />
+171-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\parvej\.gradle\caches\transforms-4\0ebaf2ef63efca72f0462dcc47fbdea9\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+172            <meta-data
+172-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+173                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+173-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+174                android:value="androidx.startup" />
+174-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+175        </provider>
+176
+177        <uses-library
+177-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\parvej\.gradle\caches\transforms-4\562fb540a15ee15c4a7979adad55232d\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:23:9-25:40
+178            android:name="android.ext.adservices"
+178-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\parvej\.gradle\caches\transforms-4\562fb540a15ee15c4a7979adad55232d\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:24:13-50
+179            android:required="false" />
+179-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\parvej\.gradle\caches\transforms-4\562fb540a15ee15c4a7979adad55232d\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:25:13-37
+180
+181        <service
+181-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:41:9-46:35
+182            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+182-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:42:13-88
+183            android:directBootAware="false"
+183-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:43:13-44
+184            android:enabled="@bool/enable_system_alarm_service_default"
+184-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:44:13-72
+185            android:exported="false" />
+185-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:45:13-37
+186        <service
+186-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:47:9-53:35
+187            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+187-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:48:13-84
+188            android:directBootAware="false"
+188-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:49:13-44
+189            android:enabled="@bool/enable_system_job_service_default"
+189-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:50:13-70
+190            android:exported="true"
+190-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:51:13-36
+191            android:permission="android.permission.BIND_JOB_SERVICE" />
+191-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:52:13-69
+192        <service
+192-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:54:9-59:35
+193            android:name="androidx.work.impl.foreground.SystemForegroundService"
+193-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:55:13-81
+194            android:directBootAware="false"
+194-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:56:13-44
+195            android:enabled="@bool/enable_system_foreground_service_default"
+195-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:57:13-77
+196            android:exported="false" />
+196-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:58:13-37
+197
+198        <receiver
+198-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:61:9-66:35
+199            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+199-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:62:13-88
+200            android:directBootAware="false"
+200-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:63:13-44
+201            android:enabled="true"
+201-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:64:13-35
+202            android:exported="false" />
+202-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:65:13-37
+203        <receiver
+203-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:67:9-77:20
+204            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+204-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:68:13-106
+205            android:directBootAware="false"
+205-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:69:13-44
+206            android:enabled="false"
+206-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:70:13-36
+207            android:exported="false" >
+207-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:71:13-37
+208            <intent-filter>
+208-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:73:13-76:29
+209                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+209-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:74:17-87
+209-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:74:25-84
+210                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+210-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:75:17-90
+210-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:75:25-87
+211            </intent-filter>
+212        </receiver>
+213        <receiver
+213-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:78:9-88:20
+214            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+214-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:79:13-104
+215            android:directBootAware="false"
+215-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:80:13-44
+216            android:enabled="false"
+216-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:81:13-36
+217            android:exported="false" >
+217-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:82:13-37
+218            <intent-filter>
+218-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:84:13-87:29
+219                <action android:name="android.intent.action.BATTERY_OKAY" />
+219-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:85:17-77
+219-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:85:25-74
+220                <action android:name="android.intent.action.BATTERY_LOW" />
+220-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:86:17-76
+220-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:86:25-73
+221            </intent-filter>
+222        </receiver>
+223        <receiver
+223-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:89:9-99:20
+224            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+224-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:90:13-104
+225            android:directBootAware="false"
+225-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:91:13-44
+226            android:enabled="false"
+226-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:92:13-36
+227            android:exported="false" >
+227-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:93:13-37
+228            <intent-filter>
+228-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:95:13-98:29
+229                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+229-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:96:17-83
+229-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:96:25-80
+230                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+230-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:97:17-82
+230-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:97:25-79
+231            </intent-filter>
+232        </receiver>
+233        <receiver
+233-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:100:9-109:20
+234            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+234-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:101:13-103
+235            android:directBootAware="false"
+235-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:102:13-44
+236            android:enabled="false"
+236-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:103:13-36
+237            android:exported="false" >
+237-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:104:13-37
+238            <intent-filter>
+238-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:106:13-108:29
+239                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+239-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:107:17-79
+239-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:107:25-76
+240            </intent-filter>
+241        </receiver>
+242        <receiver
+242-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:110:9-121:20
+243            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+243-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:111:13-88
+244            android:directBootAware="false"
+244-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:112:13-44
+245            android:enabled="false"
+245-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:113:13-36
+246            android:exported="false" >
+246-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:114:13-37
+247            <intent-filter>
+247-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:116:13-120:29
+248                <action android:name="android.intent.action.BOOT_COMPLETED" />
+248-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:117:17-79
+248-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:117:25-76
+249                <action android:name="android.intent.action.TIME_SET" />
+249-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:118:17-73
+249-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:118:25-70
+250                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+250-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:119:17-81
+250-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:119:25-78
+251            </intent-filter>
+252        </receiver>
+253        <receiver
+253-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:122:9-131:20
+254            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+254-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:123:13-99
+255            android:directBootAware="false"
+255-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:124:13-44
+256            android:enabled="@bool/enable_system_alarm_service_default"
+256-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:125:13-72
+257            android:exported="false" >
+257-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:126:13-37
+258            <intent-filter>
+258-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:128:13-130:29
+259                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+259-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:129:17-98
+259-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:129:25-95
+260            </intent-filter>
+261        </receiver>
+262        <receiver
+262-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:132:9-142:20
+263            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+263-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:133:13-78
+264            android:directBootAware="false"
+264-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:134:13-44
+265            android:enabled="true"
+265-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:135:13-35
+266            android:exported="true"
+266-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:136:13-36
+267            android:permission="android.permission.DUMP" >
+267-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:137:13-57
+268            <intent-filter>
+268-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:139:13-141:29
+269                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+269-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:140:17-88
+269-->[androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:140:25-85
+270            </intent-filter>
+271        </receiver>
+272        <receiver
+272-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+273            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+273-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+274            android:directBootAware="false"
+274-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+275            android:enabled="true"
+275-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+276            android:exported="true"
+276-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+277            android:permission="android.permission.DUMP" >
+277-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+278            <intent-filter>
+278-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+279                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+279-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+279-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+280            </intent-filter>
+281            <intent-filter>
+281-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+282                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+282-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+282-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+283            </intent-filter>
+284            <intent-filter>
+284-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+285                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+285-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+285-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+286            </intent-filter>
+287            <intent-filter>
+287-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+288                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+288-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+288-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\1fe09a0b4d14d57d5a67ae6150e5d234\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+289            </intent-filter>
+290        </receiver>
+291
+292        <service
+292-->[androidx.room:room-runtime:2.2.5] C:\Users\parvej\.gradle\caches\transforms-4\43aa5edcfc15314984f720a11710abe1\transformed\room-runtime-2.2.5\AndroidManifest.xml:25:9-28:40
+293            android:name="androidx.room.MultiInstanceInvalidationService"
+293-->[androidx.room:room-runtime:2.2.5] C:\Users\parvej\.gradle\caches\transforms-4\43aa5edcfc15314984f720a11710abe1\transformed\room-runtime-2.2.5\AndroidManifest.xml:26:13-74
+294            android:directBootAware="true"
+294-->[androidx.room:room-runtime:2.2.5] C:\Users\parvej\.gradle\caches\transforms-4\43aa5edcfc15314984f720a11710abe1\transformed\room-runtime-2.2.5\AndroidManifest.xml:27:13-43
+295            android:exported="false" />
+295-->[androidx.room:room-runtime:2.2.5] C:\Users\parvej\.gradle\caches\transforms-4\43aa5edcfc15314984f720a11710abe1\transformed\room-runtime-2.2.5\AndroidManifest.xml:28:13-37
+296    </application>
+297
+298</manifest>

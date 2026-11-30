@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Application Identity -->
+    <string name="app_name">Ludu ভাই</string>
+    <string name="buzzword">লুডু খেলি,\nখুশি থাকি</string>
+    <string name="buzzword_single">লুডু খেলি, খুশি থাকি</string>
+
+    <!-- Home Screen -->
+    <string name="title_pass_and_play">Local Pass &amp; Play</string>
+    <string name="title_play_vs_computer">Play vs Computer</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_rules">Game Rules</string>
+    <string name="title_about">About Ludu ভাই</string>
+
+    <!-- Player Selection -->
+    <string name="select_players">Select Players</string>
+    <string name="player_count_2">2 Players</string>
+    <string name="player_count_3">3 Players</string>
+    <string name="player_count_4">4 Players</string>
+    <string name="select_difficulty">AI Difficulty</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="player_1">Red Player</string>
+    <string name="player_2">Green Player</string>
+    <string name="player_3">Yellow Player</string>
+    <string name="player_4">Blue Player</string>
+    <string name="btn_start_game">Start Game</string>
+
+    <!-- Game Screen -->
+    <string name="current_turn">%s\'s Turn</string>
+    <string name="status_roll_dice">Roll the dice to play!</string>
+    <string name="status_select_token">Tap a token to move</string>
+    <string name="status_no_valid_moves">No valid moves available!</string>
+    <string name="status_rolled_six">You rolled a 6! Roll again!</string>
+    <string name="status_bonus_turn">Bonus Turn!</string>
+    <string name="status_captured">Captured opponent token!</string>
+    <string name="status_reached_home">Token reached final Home!</string>
+    <string name="status_three_sixes">3 sixes in a row! Turn skipped.</string>
+    <string name="msg_offline_undo">Get online to enable the Undo feature!</string>
+    <string name="msg_no_undo_available">No previous move to undo!</string>
+    <string name="btn_roll">ROLL</string>
+    <string name="btn_undo">Undo</string>
+    <string name="btn_pause">Pause</string>
+
+    <!-- Victory & Dialogs -->
+    <string name="title_victory">Game Finished!</string>
+    <string name="winner_announcement">🎉 %s is the Winner! 🎉</string>
+    <string name="rank_1st">1st Place: %s</string>
+    <string name="rank_2nd">2nd Place: %s</string>
+    <string name="rank_3rd">3rd Place: %s</string>
+    <string name="btn_play_again">Play Again</string>
+    <string name="btn_main_menu">Main Menu</string>
+
+    <!-- Pause Dialog -->
+    <string name="title_paused">Game Paused</string>
+    <string name="btn_resume">Resume</string>
+    <string name="btn_restart">Restart</string>
+    <string name="btn_quit">Quit to Menu</string>
+
+    <!-- Settings Screen -->
+    <string name="setting_sound">Sound Effects</string>
+    <string name="setting_vibration">Vibration</string>
+    <string name="setting_language">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bengali">বাংলা (Bengali)</string>
+    <string name="setting_rules_header">Game Rules Configuration</string>
+    <string name="rule_entry_six">Require 6 to enter board</string>
+    <string name="rule_max_sixes">Max 3 consecutive 6s rule</string>
+    <string name="rule_extra_turn_capture">Extra turn on token capture</string>
+    <string name="rule_extra_turn_home">Extra turn on home reach</string>
+
+    <!-- About Screen -->
+    <string name="about_version">Version 1.0.0</string>
+    <string name="about_description">Ludu ভাই is a traditional South Asian Ludo game designed for players in Bangladesh and India. Enjoy offline pass-and-play with friends or challenge smart AI bots!</string>
+    <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
+    <string name="about_copyright">© 2026 Ludu ভাই Team. All Rights Reserved.</string>
+</resources>

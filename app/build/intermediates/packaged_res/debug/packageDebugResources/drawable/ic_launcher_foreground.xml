@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Dice Frame -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M34,34h40v40h-40z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,38h32v32h-32z" />
+    <!-- Red Dot -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M46,46m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <!-- Green Dot -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M62,46m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <!-- Yellow Dot -->
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M46,62m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <!-- Blue Dot -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M62,62m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+</vector>

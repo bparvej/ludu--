@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash_gradient">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <ImageButton
+            android:id="@+id/btn_rules_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:src="@android:drawable/ic_menu_revert"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tv_rules_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_rules"
+            android:textColor="@color/gold"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_rules_back"
+            app:layout_constraintStart_toEndOf="@+id/btn_rules_back"
+            app:layout_constraintTop_toTopOf="@+id/btn_rules_back" />
+
+        <TextView
+            android:id="@+id/tv_rules_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="6dp"
+            android:text="1. Roll a 6 to release a token from Home Base.\n\n2. Move tokens clockwise along the 52-step path according to your dice roll.\n\n3. Landing on an opponent token on a non-safe cell captures it back to home base and awards an extra turn!\n\n4. Star cells and colored Starting cells are Safe Zones where tokens cannot be captured.\n\n5. Rolling a 6 grants an extra roll (max 3 consecutive 6s allowed).\n\n6. The first player to get all 4 tokens into the central Home Goal wins!"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_rules_back" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>
