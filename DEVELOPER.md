@@ -5,7 +5,7 @@
 - **IDE**: Android Studio (Jellyfish / Koala or newer recommended).
 - **JDK**: Java 17 (compile & target compatibility set to 17).
 - **Gradle**: 8.7 with AGP 8.4.0.
-- **Android SDK**: Min SDK 21, Target SDK 34.
+- **Android SDK**: Min SDK 24, Compile SDK 36, Target SDK 36.
 
 ---
 

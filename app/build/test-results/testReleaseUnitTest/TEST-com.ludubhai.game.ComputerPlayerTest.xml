@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.ludubhai.game.ComputerPlayerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T09:23:58" hostname="DESKTOP-IJKI7OQ" time="0.005">
+<testsuite name="com.ludubhai.game.ComputerPlayerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T10:34:11" hostname="DESKTOP-IJKI7OQ" time="0.01">
   <properties/>
-  <testcase name="testAiSelectsToken" classname="com.ludubhai.game.ComputerPlayerTest" time="0.005"/>
+  <testcase name="testAiSelectsToken" classname="com.ludubhai.game.ComputerPlayerTest" time="0.01"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

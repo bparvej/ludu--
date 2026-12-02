@@ -1,12 +1,12 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.ludubhai.game"
-4    android:versionCode="1"
-5    android:versionName="1.0.0" >
+4    android:versionCode="5"
+5    android:versionName="1.0.4" >
 6
 7    <uses-sdk
-8        android:minSdkVersion="21"
-9        android:targetSdkVersion="34" />
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="36" />
 10
 11    <!-- Permissions -->
 12    <uses-permission android:name="android.permission.VIBRATE" />
@@ -84,7 +84,7 @@
 48        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 48-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 49        android:debuggable="true"
-50        android:extractNativeLibs="true"
+50        android:extractNativeLibs="false"
 51        android:icon="@mipmap/ic_launcher"
 51-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-43
 52        android:label="@string/app_name"
