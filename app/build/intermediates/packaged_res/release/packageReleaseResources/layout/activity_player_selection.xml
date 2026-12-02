@@ -146,7 +146,7 @@
                     android:id="@+id/et_player_1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Red Player"
+                    android:text="@string/player_1"
                     android:textColor="@color/text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -164,7 +164,7 @@
                     android:id="@+id/et_player_2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Green Player"
+                    android:text="@string/player_2"
                     android:textColor="@color/text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -183,7 +183,7 @@
                     android:id="@+id/et_player_3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Yellow Player"
+                    android:text="@string/player_3"
                     android:textColor="@color/text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -202,7 +202,7 @@
                     android:id="@+id/et_player_4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Blue Player"
+                    android:text="@string/player_4"
                     android:textColor="@color/text_primary" />
             </com.google.android.material.textfield.TextInputLayout>
 

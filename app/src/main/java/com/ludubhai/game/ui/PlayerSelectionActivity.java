@@ -112,8 +112,16 @@ public class PlayerSelectionActivity extends AppCompatActivity {
     }
 
     private void updatePlayerFieldsVisibility() {
-        tilPlayer3.setVisibility(selectedPlayerCount >= 3 ? View.VISIBLE : View.GONE);
-        tilPlayer4.setVisibility(selectedPlayerCount >= 4 ? View.VISIBLE : View.GONE);
+        if (selectedPlayerCount == 2) {
+            // 2 Players: Red & Yellow
+            ((TextInputLayout) findViewById(R.id.et_player_2).getParent().getParent()).setHint(getString(R.string.player_3));
+            tilPlayer3.setVisibility(View.GONE);
+            tilPlayer4.setVisibility(View.GONE);
+        } else {
+            ((TextInputLayout) findViewById(R.id.et_player_2).getParent().getParent()).setHint(getString(R.string.player_2));
+            tilPlayer3.setVisibility(selectedPlayerCount >= 3 ? View.VISIBLE : View.GONE);
+            tilPlayer4.setVisibility(selectedPlayerCount >= 4 ? View.VISIBLE : View.GONE);
+        }
     }
 
     private void savePlayerNames() {

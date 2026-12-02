@@ -20,7 +20,9 @@ public class ComputerPlayerTest {
         GameEngine engine = new GameEngine(GameMode.VS_COMPUTER, 2, AIDifficulty.MEDIUM, new GameRules());
         ComputerPlayer computer = new ComputerPlayer();
 
-        Player player = engine.getPlayers().get(1); // Computer
+        Player player = engine.getPlayers().get(2); // Computer Player 3 (Yellow, Active)
+        Assert.assertTrue(player.isActive());
+
         List<Token> movable = engine.getMovableTokens(player, 6);
 
         Token chosen = computer.selectTokenToMove(player, movable, 6, AIDifficulty.MEDIUM, engine);

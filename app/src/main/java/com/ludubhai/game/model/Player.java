@@ -8,6 +8,7 @@ public class Player {
     private String name;
     private PlayerColor playerColor;
     private boolean computer;
+    private boolean active = true;
     private final List<Token> tokens;
     private boolean finished;
     private int rank; // 1 for 1st, 2 for 2nd, 3 for 3rd, 4 for 4th
@@ -17,6 +18,7 @@ public class Player {
         this.name = name;
         this.playerColor = playerColor;
         this.computer = computer;
+        this.active = true;
         this.finished = false;
         this.rank = 0;
         this.tokens = new ArrayList<>();
@@ -51,6 +53,14 @@ public class Player {
 
     public void setComputer(boolean computer) {
         this.computer = computer;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public List<Token> getTokens() {

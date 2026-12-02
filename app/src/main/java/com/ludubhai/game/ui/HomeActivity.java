@@ -1,15 +1,17 @@
 package com.ludubhai.game.ui;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.ludubhai.game.R;
+import com.ludubhai.game.ads.AdManager;
 import com.ludubhai.game.model.GameMode;
-import com.ludubhai.game.util.AdManager;
 import com.ludubhai.game.util.GamePreferences;
 import com.ludubhai.game.util.LanguageHelper;
 import com.ludubhai.game.util.SoundManager;
@@ -30,6 +32,7 @@ public class HomeActivity extends AppCompatActivity {
 
         setupButtons();
         setupAdContainer();
+        setupFooterCredits();
     }
 
     private void setupButtons() {
@@ -81,6 +84,18 @@ public class HomeActivity extends AppCompatActivity {
 
     private void setupAdContainer() {
         ViewGroup adContainer = findViewById(R.id.ad_container);
-        AdManager.loadBannerAd(this, adContainer);
+        AdManager.getInstance().loadBannerAd(this, adContainer);
+    }
+
+    private void setupFooterCredits() {
+        TextView tvFooter = findViewById(R.id.tv_footer_credits);
+        if (tvFooter != null) {
+            tvFooter.setOnClickListener(v -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.developer_url)));
+                    startActivity(intent);
+                } catch (Exception ignored) {}
+            });
+        }
     }
 }

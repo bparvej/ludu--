@@ -1,17 +1,23 @@
 package com.ludubhai.game.ui;
 
+import android.app.Dialog;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.ludubhai.game.R;
+import com.ludubhai.game.ads.AdManager;
 import com.ludubhai.game.engine.GameEngine;
 import com.ludubhai.game.engine.GameRules;
 import com.ludubhai.game.engine.GameStateManager;
@@ -22,7 +28,6 @@ import com.ludubhai.game.model.PlayerColor;
 import com.ludubhai.game.model.Token;
 import com.ludubhai.game.ui.view.DiceView;
 import com.ludubhai.game.ui.view.GameBoardView;
-import com.ludubhai.game.util.AdManager;
 import com.ludubhai.game.util.GamePreferences;
 import com.ludubhai.game.util.LanguageHelper;
 import com.ludubhai.game.util.NetworkUtils;
@@ -48,6 +53,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     private GamePreferences preferences;
     private SoundManager soundManager;
     private VibrationManager vibrationManager;
+    private Dialog activeLeaveDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +68,13 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         initViews();
         initEngine();
         setupAdContainer();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showLeaveGameDialog();
+            }
+        });
     }
 
     private void initViews() {
@@ -70,7 +83,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         tvStatusMsg = findViewById(R.id.tv_status_msg);
         btnSoundToggle = findViewById(R.id.btn_sound_toggle);
 
-        findViewById(R.id.btn_game_pause).setOnClickListener(v -> showPauseDialog());
+        findViewById(R.id.btn_game_pause).setOnClickListener(v -> showLeaveGameDialog());
 
         btnSoundToggle.setOnClickListener(v -> {
             boolean current = preferences.isSoundEnabled();
@@ -113,7 +126,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         View.OnClickListener rollAction = v -> {
             if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
                 Player current = engine.getCurrentPlayer();
-                if (current != null && !current.isComputer()) {
+                if (current != null && current.isActive() && !current.isComputer()) {
                     soundManager.playSound(SoundManager.Sound.DICE_ROLL);
                     vibrationManager.vibrateShort();
                     engine.rollDice();
@@ -149,20 +162,37 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
             return;
         }
 
-        // Check if user is online
-        if (!NetworkUtils.isOnline(this)) {
-            Toast.makeText(this, R.string.msg_offline_undo, Toast.LENGTH_LONG).show();
+        if (engine.getCurrentState() == GameEngine.State.ANIMATING_MOVE || engine.getCurrentState() == GameEngine.State.GAME_OVER) {
             return;
         }
 
-        // Online -> Trigger AdMob Rewarded Ad then apply Undo!
-        AdManager.showUndoRewardedAd(this, () -> {
-            if (engine != null && engine.undoLastMove()) {
-                updateTurnUI(engine.getCurrentPlayer());
-                gameBoardView.invalidate();
-                Toast.makeText(GameActivity.this, "Undo Successful!", Toast.LENGTH_SHORT).show();
+        UndoAdDialog dialog = new UndoAdDialog(this, new UndoAdDialog.UndoAdDialogListener() {
+            @Override
+            public void onWatchAd() {
+                if (!NetworkUtils.isOnline(GameActivity.this)) {
+                    Toast.makeText(GameActivity.this, R.string.msg_offline_undo, Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                AdManager.getInstance().showRewardedAd(GameActivity.this, (event, message) -> {
+                    if (event == AdManager.AdEvent.REWARD_EARNED) {
+                        runOnUiThread(() -> {
+                            if (engine != null && engine.undoLastMove()) {
+                                updateTurnUI(engine.getCurrentPlayer());
+                                gameBoardView.invalidate();
+                                Toast.makeText(GameActivity.this, "Undo Successful!", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    } else if (event == AdManager.AdEvent.AD_FAILED_TO_LOAD || event == AdManager.AdEvent.AD_FAILED_TO_SHOW) {
+                        runOnUiThread(() -> Toast.makeText(GameActivity.this, "Ad unavailable. Please try again later.", Toast.LENGTH_SHORT).show());
+                    }
+                });
             }
+
+            @Override
+            public void onCancel() {}
         });
+        dialog.show();
     }
 
     private void updateSoundIcon() {
@@ -201,14 +231,14 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
 
     private void setupAdContainer() {
         ViewGroup adContainer = findViewById(R.id.ad_game_container);
-        AdManager.loadBannerAd(this, adContainer);
+        AdManager.getInstance().loadBannerAd(this, adContainer);
     }
 
     @Override
     public void onTokenClick(Token token) {
         if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
             Player current = engine.getCurrentPlayer();
-            if (current != null) {
+            if (current != null && current.isActive()) {
                 int fromStep = token.getStepPosition();
                 int diceVal = engine.getDiceManager().getCurrentDiceValue();
                 int toStep = token.isInHomeBase() ? 0 : (fromStep + diceVal);
@@ -231,22 +261,56 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     public void onDiceRolled(Player player, int diceValue, boolean extraTurn) {
         DiceView activeDice = getDiceViewForPlayer(player);
 
-        if (activeDice != null) {
-            activeDice.animateRoll(diceValue, () -> {
+        Runnable afterRollAction = () -> {
+            List<Token> movables = engine.getMovableTokens(player, diceValue);
+
+            if (movables.isEmpty()) {
+                // AUTO-SHIFT TURN WHEN NO MOVES LEFT
+                tvStatusMsg.setText(getString(R.string.status_no_valid_moves));
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
+                        if (extraTurn) {
+                            engine.setCurrentState(GameEngine.State.WAIT_DICE_ROLL);
+                            updateTurnUI(engine.getCurrentPlayer());
+                        } else {
+                            engine.advanceTurn();
+                        }
+                    }
+                }, 800);
+            } else if (player.isComputer()) {
+                // COMPUTER AI TOKEN SELECTION
+                tvStatusMsg.setText(getString(R.string.status_select_token));
+                Token chosen = engine.getComputerPlayer().selectTokenToMove(player, movables, diceValue, engine.getAiDifficulty(), engine);
+                if (chosen != null) {
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
+                            onTokenClick(chosen);
+                        }
+                    }, 500);
+                }
+            } else if (movables.size() == 1) {
+                // AUTO-MOVE SINGLE VALID TOKEN FOR HUMAN
+                tvStatusMsg.setText(getString(R.string.status_select_token));
+                Token singleToken = movables.get(0);
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
+                        onTokenClick(singleToken);
+                    }
+                }, 350);
+            } else {
                 if (extraTurn) {
                     tvStatusMsg.setText(getString(R.string.status_rolled_six));
                 } else {
                     tvStatusMsg.setText(getString(R.string.status_select_token));
                 }
-                gameBoardView.invalidate();
-            });
-        } else {
-            if (extraTurn) {
-                tvStatusMsg.setText(getString(R.string.status_rolled_six));
-            } else {
-                tvStatusMsg.setText(getString(R.string.status_select_token));
             }
             gameBoardView.invalidate();
+        };
+
+        if (activeDice != null) {
+            activeDice.animateRoll(diceValue, afterRollAction);
+        } else {
+            afterRollAction.run();
         }
     }
 
@@ -270,6 +334,16 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     public void onTurnChanged(Player player) {
         updateTurnUI(player);
         gameBoardView.invalidate();
+
+        if (player != null && player.isActive() && player.isComputer() && !player.isFinished() && engine.getCurrentState() != GameEngine.State.GAME_OVER) {
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                if (engine != null && engine.getCurrentPlayer() == player && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
+                    soundManager.playSound(SoundManager.Sound.DICE_ROLL);
+                    vibrationManager.vibrateShort();
+                    engine.rollDice();
+                }
+            }, 650);
+        }
     }
 
     @Override
@@ -288,6 +362,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     public void onGameOver(List<Player> rankedPlayers) {
         soundManager.playSound(SoundManager.Sound.WIN_GAME);
         vibrationManager.vibrateWin();
+        gameBoardView.triggerVictoryCelebration();
         GameStateManager.clearSavedGame(this);
 
         GameResultDialog dialog = new GameResultDialog(this, rankedPlayers, new GameResultDialog.GameResultListener() {
@@ -302,7 +377,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
 
             @Override
             public void onMainMenu() {
-                finish();
+                AdManager.getInstance().showInterstitialAd(GameActivity.this, GameActivity.this::finish);
             }
         });
         dialog.show();
@@ -326,33 +401,52 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         tvTurnHeader.setTextColor(Color.parseColor(player.getPlayerColor().getColorHex()));
         tvStatusMsg.setText(getString(R.string.status_roll_dice));
 
-        // Highlight Active Player's Quadrant Control and start Dice Idle Animation
+        Player playerRed = engine.getPlayers().get(0);
+        Player playerGreen = engine.getPlayers().get(1);
+        Player playerYellow = engine.getPlayers().get(2);
+        Player playerBlue = engine.getPlayers().get(3);
+
         PlayerColor activeColor = player.getPlayerColor();
 
-        setQuadrantControlState(llRedControl, diceRed, btnRollRed, btnUndoRed, activeColor == PlayerColor.RED, player.isComputer());
-        setQuadrantControlState(llGreenControl, diceGreen, btnRollGreen, btnUndoGreen, activeColor == PlayerColor.GREEN, player.isComputer());
-        setQuadrantControlState(llBlueControl, diceBlue, btnRollBlue, btnUndoBlue, activeColor == PlayerColor.BLUE, player.isComputer());
-        setQuadrantControlState(llYellowControl, diceYellow, btnRollYellow, btnUndoYellow, activeColor == PlayerColor.YELLOW, player.isComputer());
+        setQuadrantControlState(llRedControl, diceRed, btnRollRed, btnUndoRed, activeColor == PlayerColor.RED, player.isComputer(), playerRed.isActive());
+        setQuadrantControlState(llGreenControl, diceGreen, btnRollGreen, btnUndoGreen, activeColor == PlayerColor.GREEN, player.isComputer(), playerGreen.isActive());
+        setQuadrantControlState(llBlueControl, diceBlue, btnRollBlue, btnUndoBlue, activeColor == PlayerColor.BLUE, player.isComputer(), playerBlue.isActive());
+        setQuadrantControlState(llYellowControl, diceYellow, btnRollYellow, btnUndoYellow, activeColor == PlayerColor.YELLOW, player.isComputer(), playerYellow.isActive());
     }
 
-    private void setQuadrantControlState(View layout, DiceView diceView, MaterialButton rollBtn, ImageButton undoBtn, boolean isActive, boolean isComputer) {
-        float alpha = isActive ? 1.0f : 0.35f;
+    private void setQuadrantControlState(View layout, DiceView diceView, MaterialButton rollBtn, ImageButton undoBtn, boolean isActiveTurn, boolean isComputer, boolean isPlayerActive) {
+        if (!isPlayerActive) {
+            layout.setVisibility(View.GONE);
+            return;
+        }
+
+        layout.setVisibility(View.VISIBLE);
+        float alpha = isActiveTurn ? 1.0f : 0.35f;
         layout.setAlpha(alpha);
 
-        rollBtn.setEnabled(isActive && !isComputer);
-        undoBtn.setEnabled(isActive && !isComputer);
-        diceView.setEnabled(isActive && !isComputer);
+        rollBtn.setEnabled(isActiveTurn && !isComputer);
+        undoBtn.setEnabled(isActiveTurn && !isComputer);
+        diceView.setEnabled(isActiveTurn && !isComputer);
 
-        diceView.setIdleActive(isActive && !isComputer && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL);
+        diceView.setIdleActive(isActiveTurn && !isComputer && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL);
     }
 
-    private void showPauseDialog() {
+    private void showLeaveGameDialog() {
+        if (activeLeaveDialog != null && activeLeaveDialog.isShowing()) return;
+        if (engine == null || engine.getCurrentState() == GameEngine.State.GAME_OVER) {
+            finish();
+            return;
+        }
+
         PauseDialog dialog = new PauseDialog(this, new PauseDialog.PauseDialogListener() {
             @Override
-            public void onResume() {}
+            public void onResume() {
+                activeLeaveDialog = null;
+            }
 
             @Override
             public void onRestart() {
+                activeLeaveDialog = null;
                 if (engine != null) {
                     engine.restartGame();
                     updateTurnUI(engine.getCurrentPlayer());
@@ -362,10 +456,19 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
 
             @Override
             public void onQuit() {
-                finish();
+                activeLeaveDialog = null;
+                GameStateManager.clearSavedGame(GameActivity.this);
+                AdManager.getInstance().showInterstitialAd(GameActivity.this, GameActivity.this::finish);
             }
         });
+        activeLeaveDialog = dialog;
         dialog.show();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        showLeaveGameDialog();
     }
 
     @Override

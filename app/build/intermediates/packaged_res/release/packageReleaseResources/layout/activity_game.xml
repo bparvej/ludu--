@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_splash_gradient">
 
-    <!-- Top Action Bar (Pause, Sound Toggle, Current Turn Header) -->
+    <!-- Top Action Bar (Pause, Turn Header, Sound Toggle) -->
     <LinearLayout
         android:id="@+id/ll_top_bar"
         android:layout_width="match_parent"
@@ -46,7 +46,7 @@
 
     </LinearLayout>
 
-    <!-- Status Subtitle Banner -->
+    <!-- Status Message Banner -->
     <TextView
         android:id="@+id/tv_status_msg"
         android:layout_width="match_parent"
@@ -59,60 +59,168 @@
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@+id/ll_top_bar" />
 
-    <!-- Central Ludo Board View (Dynamic 1:1 Aspect Ratio) -->
+    <!-- RED PLAYER COURT CONTROLS (Top-Left) -->
+    <LinearLayout
+        android:id="@+id/ll_red_control"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/game_board_view"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.ludubhai.game.ui.view.DiceView
+            android:id="@+id/dice_red"
+            android:layout_width="52dp"
+            android:layout_height="52dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_roll_red"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/ludu_red"
+            android:text="@string/btn_roll"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:cornerRadius="22dp" />
+
+        <ImageButton
+            android:id="@+id/btn_undo_red"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_card_rounded"
+            android:contentDescription="Undo"
+            android:src="@drawable/ic_undo"
+            app:tint="@color/gold" />
+    </LinearLayout>
+
+    <!-- GREEN PLAYER COURT CONTROLS (Top-Right) -->
+    <LinearLayout
+        android:id="@+id/ll_green_control"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/game_board_view"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_undo_green"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_card_rounded"
+            android:contentDescription="Undo"
+            android:src="@drawable/ic_undo"
+            app:tint="@color/gold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_roll_green"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/ludu_green"
+            android:text="@string/btn_roll"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:cornerRadius="22dp" />
+
+        <com.ludubhai.game.ui.view.DiceView
+            android:id="@+id/dice_green"
+            android:layout_width="52dp"
+            android:layout_height="52dp" />
+    </LinearLayout>
+
+    <!-- Central Ludo Board View (Square 1:1 Aspect Ratio) -->
     <com.ludubhai.game.ui.view.GameBoardView
         android:id="@+id/game_board_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_margin="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/ll_bottom_controls"
+        android:layout_marginHorizontal="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/ll_blue_control"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_status_msg" />
 
-    <!-- Bottom Controls Area (Dice & Roll Button) -->
+    <!-- BLUE PLAYER COURT CONTROLS (Bottom-Left) -->
     <LinearLayout
-        android:id="@+id/ll_bottom_controls"
-        android:layout_width="match_parent"
+        android:id="@+id/ll_blue_control"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp"
-        app:layout_constraintBottom_toTopOf="@+id/ad_game_container">
+        android:padding="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/ad_game_container"
+        app:layout_constraintStart_toStartOf="parent">
 
-        <!-- Dice View Box -->
-        <FrameLayout
-            android:id="@+id/fl_dice_box"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_dice_frame"
-            android:elevation="4dp">
+        <com.ludubhai.game.ui.view.DiceView
+            android:id="@+id/dice_blue"
+            android:layout_width="52dp"
+            android:layout_height="52dp" />
 
-            <TextView
-                android:id="@+id/tv_dice_val"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="🎲"
-                android:textColor="#000000"
-                android:textSize="32sp"
-                android:textStyle="bold" />
-        </FrameLayout>
-
-        <!-- Roll Button -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_roll_dice"
-            android:layout_width="140dp"
-            android:layout_height="56dp"
-            android:backgroundTint="@color/btn_play_bg"
+            android:id="@+id/btn_roll_blue"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/ludu_blue"
             android:text="@string/btn_roll"
             android:textColor="@color/text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:cornerRadius="28dp" />
+            android:textSize="14sp"
+            app:cornerRadius="22dp" />
 
+        <ImageButton
+            android:id="@+id/btn_undo_blue"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_card_rounded"
+            android:contentDescription="Undo"
+            android:src="@drawable/ic_undo"
+            app:tint="@color/gold" />
+    </LinearLayout>
+
+    <!-- YELLOW PLAYER COURT CONTROLS (Bottom-Right) -->
+    <LinearLayout
+        android:id="@+id/ll_yellow_control"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/ad_game_container"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_undo_yellow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_card_rounded"
+            android:contentDescription="Undo"
+            android:src="@drawable/ic_undo"
+            app:tint="@color/gold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_roll_yellow"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/ludu_yellow"
+            android:text="@string/btn_roll"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:cornerRadius="22dp" />
+
+        <com.ludubhai.game.ui.view.DiceView
+            android:id="@+id/dice_yellow"
+            android:layout_width="52dp"
+            android:layout_height="52dp" />
     </LinearLayout>
 
     <!-- AdMob Game Banner Container Scope -->

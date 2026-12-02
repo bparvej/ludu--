@@ -4,6 +4,7 @@
     <string name="app_name">Ludu ভাই</string>
     <string name="buzzword">লুডু খেলি,\nখুশি থাকি</string>
     <string name="buzzword_single">লুডু খেলি, খুশি থাকি</string>
+    <string name="developer_url">https://bparvej.ami.bd/</string>
 
     <!-- Home Screen -->
     <string name="title_pass_and_play">পাস অ্যান্ড প্লে (অফলাইন)</string>
@@ -21,10 +22,10 @@
     <string name="difficulty_easy">সহজ (Easy)</string>
     <string name="difficulty_medium">মাঝারি (Medium)</string>
     <string name="difficulty_hard">কঠিন (Hard)</string>
-    <string name="player_1">লাল খেলোয়াড়</string>
-    <string name="player_2">সবুজ খেলোয়াড়</string>
-    <string name="player_3">হলুদ খেলোয়াড়</string>
-    <string name="player_4">নীল খেলোয়াড়</string>
+    <string name="player_1">লাল মিয়া</string>
+    <string name="player_2">সবুজ মেথলী</string>
+    <string name="player_3">নয়া মিয়া</string>
+    <string name="player_4">চান মিয়া</string>
     <string name="btn_start_game">খেলা শুরু করুন</string>
 
     <!-- Game Screen -->
@@ -43,6 +44,12 @@
     <string name="btn_undo">আনডু</string>
     <string name="btn_pause">বিরতি</string>
 
+    <!-- Undo Rewarded Ad Dialog -->
+    <string name="title_undo_dialog">চাল ফেরত নিবেন?</string>
+    <string name="msg_undo_dialog">একটি ছোট ভিডিও বিজ্ঞাপন দেখে আপনার শেষ চাল ফেরত নিন এবং আবার খেলার সুযোগ পান!</string>
+    <string name="btn_watch_ad">বিজ্ঞাপন দেখুন 🎬</string>
+    <string name="btn_cancel">বাতিল</string>
+
     <!-- Victory & Dialogs -->
     <string name="title_victory">খেলা শেষ!</string>
     <string name="winner_announcement">🎉 %s বিজয়ী হয়েছেন! 🎉</string>
@@ -53,10 +60,10 @@
     <string name="btn_main_menu">মূল মেনু</string>
 
     <!-- Pause Dialog -->
-    <string name="title_paused">খেলা সাময়িক স্থগিত</string>
+    <string name="title_paused">গেম থেকে বের হবেন?</string>
     <string name="btn_resume">চালিয়ে যান</string>
     <string name="btn_restart">পুনরায় শুরু</string>
-    <string name="btn_quit">মেনুতে ফিরুন</string>
+    <string name="btn_quit">Quit</string>
 
     <!-- Settings Screen -->
     <string name="setting_sound">সাউন্ড ইফেক্ট</string>
@@ -74,5 +81,5 @@
     <string name="about_version">ভার্সন ১.০.০</string>
     <string name="about_description">লুডু ভাই হলো বাংলাদেশ ও ভারতের খেলোয়াড়দের জন্য তৈরি একটি আকর্ষণীয় ও সহজ ঐতিহ্যবাহী লুডু গেম। বন্ধুদের সাথে অফলাইনে খেলুন অথবা এআই কম্পিউটারের সাথে চ্যালেঞ্জ নিন!</string>
     <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
-    <string name="about_copyright">© ২০২৬ Ludu ভাই। সর্বস্বত্ব সংরক্ষিত।</string>
+    <string name="about_copyright">© ২০২৬ ডেভেলপ করেছেন bparvej | সর্বস্বত্ব সংরক্ষিত</string>
 </resources>

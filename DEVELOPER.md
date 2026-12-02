@@ -1,6 +1,6 @@
 # Developer Guide — Ludu ভাই
 
-## 1. Development Environment
+## 1. Development Environment & Specifications
 
 - **IDE**: Android Studio (Jellyfish / Koala or newer recommended).
 - **JDK**: Java 17 (compile & target compatibility set to 17).
@@ -9,46 +9,43 @@
 
 ---
 
-## 2. Codebase Structure & Conventions
+## 2. Release Keystore & Code Signing
 
-- **Language Constraint**: **Strictly Java ONLY**. No Kotlin, No Flutter, No React Native, No WebViews.
-- **Package Name**: `com.ludubhai.game`
-- **Naming Conventions**:
-  - Class Names: PascalCase (e.g. `GameBoardView`, `GameEngine`).
-  - Variables/Methods: camelCase (e.g. `rollDice()`, `currentPlayerIndex`).
-  - Constants: UPPER_SNAKE_CASE (e.g. `MAX_PLAYERS`, `STATE_DICE_ROLL_WAIT`).
-  - Layout XML: snake_case prefixed by screen (e.g. `activity_game.xml`, `dialog_game_result.xml`).
+The production release signing configuration is stored in `keystore/` (see [`keystore/KEYSTORE_INSTRUCTIONS.md`](file:///C:/Users/parvej/StudioProjects/ludu--/keystore/KEYSTORE_INSTRUCTIONS.md)):
+
+| Property | Value |
+| :--- | :--- |
+| **Keystore File** | `keystore/ludubhai_release.jks` |
+| **Keystore Configuration** | `keystore/keystore.properties` |
+| **Key Alias** | `ludubhai_key` |
+| **Store Password** | `ludubhaipassword` |
+| **Key Password** | `ludubhaipassword` |
 
 ---
 
-## 3. How to Build & Run
+## 3. How to Build & Package
 
-### Command Line
+### Assemble Debug APK
 ```bash
-# Clean build
-./gradlew clean
+./gradlew.bat assembleDebug
+```
 
-# Assemble Debug APK
-./gradlew assembleDebug
+### Build Signed Release AAB & APK for Play Store
+```bash
+./gradlew.bat bundleRelease assembleRelease
+```
 
-# Run Unit Tests
-./gradlew test
+### Run Unit Test Suite
+```bash
+./gradlew.bat test
 ```
 
 ---
 
-## 4. How to Add New Game Features
+## 4. Key Architecture Patterns
 
-### Adding a New Rule
-1. Open `com.ludubhai.game.engine.GameRules.java`.
-2. Add a new configuration property (e.g., `boolean allowOneToOpen`).
-3. Update `com.ludubhai.game.util.GamePreferences.java` to persist rule state.
-4. Bind preference to UI switch in `com.ludubhai.game.ui.SettingsActivity.java`.
-
-### Adding a New Sound
-1. Place raw sound file (.wav/.ogg) into `app/src/main/res/raw/`.
-2. Update `com.ludubhai.game.util.SoundManager.java` sound ID constants and `loadSounds()`.
-
-### Adding a New Language
-1. Create `app/src/main/res/values-<lang>/strings.xml`.
-2. Add translated strings corresponding to keys in `values/strings.xml`.
+- **Language Constraint**: **Strictly Java ONLY** with native Android XML layouts.
+- **AdManager (`com.ludubhai.game.ads.AdManager`)**: Centralized manager for Banner, Interstitial, and Rewarded ads.
+- **GameBoardView**: Custom Canvas View rendering 15x15 Ludo board, 3D gem tokens, and crown watermark.
+- **DiceView**: Custom View rendering vector 3D dot pips, breathing idle pulse, and roll animation.
+- **GameEngine**: Turn state machine, rule evaluation, 2-player diagonal corner placement (লাল মিয়া vs নয়া মিয়া), and undo snapshot stack.

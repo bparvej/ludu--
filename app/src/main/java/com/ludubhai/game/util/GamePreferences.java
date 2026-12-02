@@ -99,13 +99,18 @@ public class GamePreferences {
 
     // Player Names
     public String getPlayerName(int playerIndex, String defaultName) {
+        String name;
         switch (playerIndex) {
-            case 0: return prefs.getString(KEY_PLAYER_1_NAME, defaultName);
-            case 1: return prefs.getString(KEY_PLAYER_2_NAME, defaultName);
-            case 2: return prefs.getString(KEY_PLAYER_3_NAME, defaultName);
-            case 3: return prefs.getString(KEY_PLAYER_4_NAME, defaultName);
-            default: return defaultName;
+            case 0: name = prefs.getString(KEY_PLAYER_1_NAME, defaultName); break;
+            case 1: name = prefs.getString(KEY_PLAYER_2_NAME, defaultName); break;
+            case 2: name = prefs.getString(KEY_PLAYER_3_NAME, defaultName); break;
+            case 3: name = prefs.getString(KEY_PLAYER_4_NAME, defaultName); break;
+            default: name = defaultName; break;
         }
+        if (name == null || name.trim().isEmpty() || name.contains("Player")) {
+            return defaultName;
+        }
+        return name;
     }
 
     public void setPlayerName(int playerIndex, String name) {

@@ -1,6 +1,10 @@
 package com.ludubhai.game.ui;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.TextView;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.ludubhai.game.R;
@@ -15,5 +19,15 @@ public class AboutActivity extends AppCompatActivity {
         setContentView(R.layout.activity_about);
 
         findViewById(R.id.btn_about_back).setOnClickListener(v -> finish());
+
+        TextView tvFooter = findViewById(R.id.tv_footer_credits);
+        if (tvFooter != null) {
+            tvFooter.setOnClickListener(v -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.developer_url)));
+                    startActivity(intent);
+                } catch (Exception ignored) {}
+            });
+        }
     }
 }

@@ -39,6 +39,10 @@ drawable bg_button_orange
 drawable bg_card_rounded
 drawable bg_dice_frame
 drawable bg_splash_gradient
+drawable gem_blue
+drawable gem_green
+drawable gem_red
+drawable gem_yellow
 drawable ic_about
 drawable ic_bot
 drawable ic_launcher_background
@@ -71,8 +75,10 @@ id btn_settings_back
 id btn_sound_toggle
 id btn_start
 id btn_undo_blue
+id btn_undo_cancel
 id btn_undo_green
 id btn_undo_red
+id btn_undo_watch_ad
 id btn_undo_yellow
 id btn_vs_computer
 id cg_difficulty
@@ -117,6 +123,7 @@ id tv_about_header
 id tv_about_version
 id tv_app_title
 id tv_buzzword
+id tv_footer_credits
 id tv_header_count
 id tv_header_difficulty
 id tv_home_buzzword
@@ -129,6 +136,8 @@ id tv_settings_title
 id tv_status_msg
 id tv_title_selection
 id tv_turn_header
+id tv_undo_msg
+id tv_undo_title
 id tv_victory_title
 id tv_winner_announcement
 layout activity_about
@@ -140,6 +149,7 @@ layout activity_settings
 layout activity_splash
 layout dialog_game_result
 layout dialog_pause
+layout dialog_undo_ad
 mipmap ic_launcher
 mipmap ic_launcher_round
 raw button_click
@@ -153,6 +163,7 @@ string about_description
 string about_tagline
 string about_version
 string app_name
+string btn_cancel
 string btn_main_menu
 string btn_pause
 string btn_play_again
@@ -162,9 +173,11 @@ string btn_resume
 string btn_roll
 string btn_start_game
 string btn_undo
+string btn_watch_ad
 string buzzword
 string buzzword_single
 string current_turn
+string developer_url
 string difficulty_easy
 string difficulty_hard
 string difficulty_medium
@@ -172,6 +185,7 @@ string lang_bengali
 string lang_english
 string msg_no_undo_available
 string msg_offline_undo
+string msg_undo_dialog
 string player_1
 string player_2
 string player_3
@@ -206,6 +220,7 @@ string title_paused
 string title_play_vs_computer
 string title_rules
 string title_settings
+string title_undo_dialog
 string title_victory
 string winner_announcement
 style Theme.LuduBhai

@@ -3070,6 +3070,10 @@ drawable design_ic_visibility
 drawable design_ic_visibility_off
 drawable design_password_eye
 drawable design_snackbar_background
+drawable gem_blue
+drawable gem_green
+drawable gem_red
+drawable gem_yellow
 drawable googleg_disabled_color_18
 drawable googleg_standard_color_18
 drawable ic_about
@@ -3297,8 +3301,10 @@ id btn_settings_back
 id btn_sound_toggle
 id btn_start
 id btn_undo_blue
+id btn_undo_cancel
 id btn_undo_green
 id btn_undo_red
+id btn_undo_watch_ad
 id btn_undo_yellow
 id btn_vs_computer
 id buttonPanel
@@ -3722,6 +3728,7 @@ id tv_about_header
 id tv_about_version
 id tv_app_title
 id tv_buzzword
+id tv_footer_credits
 id tv_header_count
 id tv_header_difficulty
 id tv_home_buzzword
@@ -3734,6 +3741,8 @@ id tv_settings_title
 id tv_status_msg
 id tv_title_selection
 id tv_turn_header
+id tv_undo_msg
+id tv_undo_title
 id tv_victory_title
 id tv_winner_announcement
 id unchecked
@@ -3903,6 +3912,7 @@ layout design_text_input_end_icon
 layout design_text_input_start_icon
 layout dialog_game_result
 layout dialog_pause
+layout dialog_undo_ad
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title
@@ -4014,6 +4024,7 @@ string bottomsheet_action_expand
 string bottomsheet_action_expand_halfway
 string bottomsheet_drag_handle_clicked
 string bottomsheet_drag_handle_content_description
+string btn_cancel
 string btn_main_menu
 string btn_pause
 string btn_play_again
@@ -4023,6 +4034,7 @@ string btn_resume
 string btn_roll
 string btn_start_game
 string btn_undo
+string btn_watch_ad
 string buzzword
 string buzzword_single
 string character_counter_content_description
@@ -4049,6 +4061,7 @@ string common_signin_button_text
 string common_signin_button_text_long
 string copy_toast_msg
 string current_turn
+string developer_url
 string difficulty_easy
 string difficulty_hard
 string difficulty_medium
@@ -4105,6 +4118,7 @@ string material_timepicker_select_time
 string material_timepicker_text_input_mode_description
 string msg_no_undo_available
 string msg_offline_undo
+string msg_undo_dialog
 string mtrl_badge_numberless_content_description
 string mtrl_checkbox_button_icon_path_checked
 string mtrl_checkbox_button_icon_path_group_name
@@ -4233,6 +4247,7 @@ string title_paused
 string title_play_vs_computer
 string title_rules
 string title_settings
+string title_undo_dialog
 string title_victory
 string watermark_label_prefix
 string winner_announcement

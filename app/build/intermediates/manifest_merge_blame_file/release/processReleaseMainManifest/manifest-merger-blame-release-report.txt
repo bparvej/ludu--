@@ -10,14 +10,14 @@
 10
 11    <!-- Permissions -->
 12    <uses-permission android:name="android.permission.VIBRATE" />
-12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:5-66
-12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:22-63
+12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:5:5-66
+12-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:5:22-63
 13    <uses-permission android:name="android.permission.INTERNET" />
-13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:5-67
-13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:22-64
+13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:5-67
+13-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:22-64
 14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:5-79
-14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:22-76
+14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:5-79
+14-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:22-76
 15    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 15-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:5-79
 15-->[com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:26:22-76
@@ -78,125 +78,125 @@
 44-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 45
 46    <application
-46-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:5-77:19
+46-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:9:5-76:19
 47        android:allowBackup="true"
-47-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-35
+47-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:9-35
 48        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 48-->[androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 49        android:extractNativeLibs="true"
 50        android:icon="@mipmap/ic_launcher"
-50-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:12:9-43
+50-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-43
 51        android:label="@string/app_name"
-51-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:13:9-41
+51-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:12:9-41
 52        android:roundIcon="@mipmap/ic_launcher_round"
-52-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:14:9-54
+52-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:13:9-54
 53        android:supportsRtl="true"
-53-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:15:9-35
+53-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:14:9-35
 54        android:theme="@style/Theme.LuduBhai" >
-54-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:16:9-46
+54-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:15:9-46
 55
 56        <!-- Sample AdMob App ID for development scope -->
 57        <meta-data
-57-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:19:9-21:70
+57-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:18:9-20:70
 58            android:name="com.google.android.gms.ads.APPLICATION_ID"
-58-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:20:13-69
+58-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:19:13-69
 59            android:value="ca-app-pub-3940256099942544~3347511713" />
-59-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:21:13-67
+59-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:20:13-67
 60
 61        <!-- Splash Screen Activity (Launcher) -->
 62        <activity
-62-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:24:9-33:20
+62-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:23:9-32:20
 63            android:name="com.ludubhai.game.ui.SplashActivity"
-63-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:25:13-46
+63-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:24:13-46
 64            android:exported="true"
-64-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:26:13-36
+64-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:25:13-36
 65            android:screenOrientation="portrait"
-65-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:27:13-49
+65-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:26:13-49
 66            android:theme="@style/Theme.LuduBhai.NoActionBar" >
-66-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:28:13-62
+66-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:27:13-62
 67            <intent-filter>
-67-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:13-32:29
+67-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:28:13-31:29
 68                <action android:name="android.intent.action.MAIN" />
-68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:17-69
-68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:25-66
+68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:17-69
+68-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:25-66
 69
 70                <category android:name="android.intent.category.LAUNCHER" />
-70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:17-77
-70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:27-74
+70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:17-77
+70-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:27-74
 71            </intent-filter>
 72        </activity>
 73
 74        <!-- Home Activity -->
 75        <activity
-75-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:36:9-40:65
+75-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:35:9-39:65
 76            android:name="com.ludubhai.game.ui.HomeActivity"
-76-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:37:13-44
+76-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:36:13-44
 77            android:exported="false"
-77-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:38:13-37
+77-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:37:13-37
 78            android:screenOrientation="portrait"
-78-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:39:13-49
+78-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:38:13-49
 79            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-79-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:40:13-62
+79-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:39:13-62
 80
 81        <!-- Player Selection Activity -->
 82        <activity
-82-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:43:9-47:65
+82-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:42:9-46:65
 83            android:name="com.ludubhai.game.ui.PlayerSelectionActivity"
-83-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:44:13-55
+83-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:43:13-55
 84            android:exported="false"
-84-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:45:13-37
+84-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:44:13-37
 85            android:screenOrientation="portrait"
-85-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:46:13-49
+85-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:45:13-49
 86            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-86-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:47:13-62
+86-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:46:13-62
 87
 88        <!-- Game Activity -->
 89        <activity
-89-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:50:9-54:65
+89-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:49:9-53:65
 90            android:name="com.ludubhai.game.ui.GameActivity"
-90-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:51:13-44
+90-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:50:13-44
 91            android:exported="false"
-91-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:52:13-37
+91-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:51:13-37
 92            android:screenOrientation="portrait"
-92-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:53:13-49
+92-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:52:13-49
 93            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-93-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:54:13-62
+93-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:53:13-62
 94
 95        <!-- Settings Activity -->
 96        <activity
-96-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:57:9-61:65
+96-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:56:9-60:65
 97            android:name="com.ludubhai.game.ui.SettingsActivity"
-97-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:58:13-48
+97-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:57:13-48
 98            android:exported="false"
-98-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:59:13-37
+98-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:58:13-37
 99            android:screenOrientation="portrait"
-99-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:60:13-49
+99-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:59:13-49
 100            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-100-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:61:13-62
+100-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:60:13-62
 101
 102        <!-- Rules Activity -->
 103        <activity
-103-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:64:9-68:65
+103-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:63:9-67:65
 104            android:name="com.ludubhai.game.ui.RulesActivity"
-104-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:65:13-45
+104-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:64:13-45
 105            android:exported="false"
-105-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:66:13-37
+105-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:65:13-37
 106            android:screenOrientation="portrait"
-106-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:67:13-49
+106-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:66:13-49
 107            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-107-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:68:13-62
+107-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:67:13-62
 108
 109        <!-- About Activity -->
 110        <activity
-110-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:71:9-75:65
+110-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:70:9-74:65
 111            android:name="com.ludubhai.game.ui.AboutActivity"
-111-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:72:13-45
+111-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:71:13-45
 112            android:exported="false"
-112-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:73:13-37
+112-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:72:13-37
 113            android:screenOrientation="portrait"
-113-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:74:13-49
+113-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:73:13-49
 114            android:theme="@style/Theme.LuduBhai.NoActionBar" />
-114-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:75:13-62
+114-->C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:74:13-62
 115
 116        <!-- Include the AdActivity and InAppPurchaseActivity configChanges and themes. -->
 117        <activity

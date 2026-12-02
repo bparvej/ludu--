@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+import java.util.Map;
 
 public class GameBoardView extends View {
 
@@ -55,6 +57,14 @@ public class GameBoardView extends View {
     // Animation state
     private Token animatingToken;
     private PointF animatedTokenPos;
+
+    // Celebration Confetti System
+    private static class ConfettiParticle {
+        float x, y, vx, vy, size, alpha = 255f, rotation, vr;
+        int color;
+    }
+    private final List<ConfettiParticle> confettiParticles = new ArrayList<>();
+    private boolean isCelebrating = false;
 
     // Coordinates cache for 52 main path steps & home stretches
     private final PointF[] mainPathCoords = new PointF[52];
@@ -224,11 +234,74 @@ public class GameBoardView extends View {
         drawSafeStars(canvas);
         drawHomeCenter(canvas);
         drawTokens(canvas);
+        drawCelebrationConfetti(canvas);
     }
 
     private void drawBoardBackground(Canvas canvas) {
-        cellBgPaint.setColor(Color.WHITE);
+        cellBgPaint.setColor(Color.parseColor("#FAF8FF"));
         canvas.drawRect(0, 0, boardSize, boardSize, cellBgPaint);
+    }
+
+    public void triggerVictoryCelebration() {
+        confettiParticles.clear();
+        isCelebrating = true;
+        Random r = new Random();
+        int[] colors = {Color.RED, Color.GREEN, Color.YELLOW, Color.BLUE, Color.parseColor("#FFD700"), Color.MAGENTA, Color.CYAN};
+
+        float cx = boardSize / 2f;
+        float cy = boardSize / 2f;
+
+        for (int i = 0; i < 120; i++) {
+            ConfettiParticle p = new ConfettiParticle();
+            p.x = cx;
+            p.y = cy;
+            double angle = r.nextDouble() * Math.PI * 2;
+            float speed = 8f + r.nextFloat() * 16f;
+            p.vx = (float) (Math.cos(angle) * speed);
+            p.vy = (float) (Math.sin(angle) * speed - 5f);
+            p.color = colors[r.nextInt(colors.length)];
+            p.size = 12f + r.nextFloat() * 14f;
+            p.rotation = r.nextFloat() * 360f;
+            p.vr = -12f + r.nextFloat() * 24f;
+            confettiParticles.add(p);
+        }
+        invalidate();
+    }
+
+    private void drawCelebrationConfetti(Canvas canvas) {
+        if (!isCelebrating || confettiParticles.isEmpty()) return;
+
+        Paint particlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        List<ConfettiParticle> toRemove = new ArrayList<>();
+
+        for (ConfettiParticle p : confettiParticles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.45f;
+            p.rotation += p.vr;
+            p.alpha -= 2.5f;
+
+            if (p.alpha <= 0) {
+                toRemove.add(p);
+                continue;
+            }
+
+            particlePaint.setColor(p.color);
+            particlePaint.setAlpha((int) Math.max(0, p.alpha));
+
+            canvas.save();
+            canvas.translate(p.x, p.y);
+            canvas.rotate(p.rotation);
+            canvas.drawRect(-p.size / 2f, -p.size / 2f, p.size / 2f, p.size / 2f, particlePaint);
+            canvas.restore();
+        }
+
+        confettiParticles.removeAll(toRemove);
+        if (!confettiParticles.isEmpty()) {
+            postInvalidateDelayed(16);
+        } else {
+            isCelebrating = false;
+        }
     }
 
     private void drawHomeBases(Canvas canvas) {
@@ -388,6 +461,46 @@ public class GameBoardView extends View {
 
         // Center border box
         canvas.drawRect(left, top, right, bottom, gridLinePaint);
+
+        // Golden Royal Crown Watermark at Central Home Goal
+        drawCrownWatermark(canvas, cx, cy, cellSize * 1.3f);
+    }
+
+    private void drawCrownWatermark(Canvas canvas, float cx, float cy, float size) {
+        float w = size;
+        float h = size * 0.75f;
+        float left = cx - w / 2f;
+        float top = cy - h / 2f;
+        float right = cx + w / 2f;
+        float bottom = cy + h / 2f;
+
+        Paint crownPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        crownPaint.setColor(Color.parseColor("#FFD700"));
+        crownPaint.setAlpha(200); // Watermark translucency
+
+        // Crown Main Body
+        Path crownPath = new Path();
+        crownPath.moveTo(left, bottom);
+        crownPath.lineTo(left - w * 0.08f, top + h * 0.35f); // Left Peak
+        crownPath.lineTo(cx - w * 0.22f, top + h * 0.55f); // Left Valley
+        crownPath.lineTo(cx, top); // Center Main Peak
+        crownPath.lineTo(cx + w * 0.22f, top + h * 0.55f); // Right Valley
+        crownPath.lineTo(right + w * 0.08f, top + h * 0.35f); // Right Peak
+        crownPath.lineTo(right, bottom);
+        crownPath.close();
+
+        canvas.drawPath(crownPath, crownPaint);
+
+        // Crown Base Bar
+        canvas.drawRect(left, bottom - h * 0.15f, right, bottom, crownPaint);
+
+        // Crown Peak Jewel Orbs
+        crownPaint.setColor(Color.WHITE);
+        crownPaint.setAlpha(220);
+        float orbR = w * 0.07f;
+        canvas.drawCircle(left - w * 0.08f, top + h * 0.35f, orbR, crownPaint);
+        canvas.drawCircle(cx, top, orbR * 1.2f, crownPaint);
+        canvas.drawCircle(right + w * 0.08f, top + h * 0.35f, orbR, crownPaint);
     }
 
     private void drawTokens(Canvas canvas) {
@@ -396,6 +509,7 @@ public class GameBoardView extends View {
         Map<String, List<Token>> cellTokenMap = new HashMap<>();
 
         for (Player player : gameEngine.getPlayers()) {
+            if (!player.isActive()) continue;
             for (Token token : player.getTokens()) {
                 PointF pos = getTokenPosition(player, token);
                 String cellKey = ((int) pos.x) + "_" + ((int) pos.y);
@@ -540,32 +654,81 @@ public class GameBoardView extends View {
     }
 
     private void drawSingleToken(Canvas canvas, Token token, float cx, float cy) {
-        // Selectable Pulse Halo
+        float r = tokenRadius * 0.95f;
+
+        // 1. Selectable Pulse Glow Halo
         if (token.isSelectable()) {
-            canvas.drawCircle(cx, cy, tokenRadius * pulseRadiusScale, highlightPaint);
+            canvas.drawCircle(cx, cy, r * pulseRadiusScale * 1.15f, highlightPaint);
         }
 
-        // Shadow
-        canvas.drawCircle(cx + 3f, cy + 5f, tokenRadius, tokenShadowPaint);
+        // 2. Drop Shadow
+        Path shadowPath = createGemPath(cx + 4f, cy + 6f, r);
+        canvas.drawPath(shadowPath, tokenShadowPaint);
 
-        // Outer White Stroke
-        canvas.drawCircle(cx, cy, tokenRadius, tokenStrokePaint);
-
-        // Body Gradient
+        // 3. Gem Base Body Polygon (8-sided Octagon Cut)
+        Path gemPath = createGemPath(cx, cy, r);
         PlayerColor color = token.getPlayerColor();
+
         tokenPaint.setShader(new LinearGradient(
-            cx - tokenRadius, cy - tokenRadius,
-            cx + tokenRadius, cy + tokenRadius,
+            cx - r, cy - r,
+            cx + r, cy + r,
+            Color.parseColor(color.getLightHex()),
+            Color.parseColor(color.getColorHex()),
+            Shader.TileMode.CLAMP
+        ));
+        canvas.drawPath(gemPath, tokenPaint);
+        tokenPaint.setShader(null);
+
+        // 4. Facet Lines & Glossy Top Facet
+        drawGemFacets(canvas, cx, cy, r, color);
+
+        // 5. Metallic Gold Border
+        tokenStrokePaint.setColor(Color.parseColor("#FFD700"));
+        tokenStrokePaint.setStrokeWidth(3.5f);
+        canvas.drawPath(gemPath, tokenStrokePaint);
+    }
+
+    private Path createGemPath(float cx, float cy, float radius) {
+        Path path = new Path();
+        for (int i = 0; i < 8; i++) {
+            double angle = Math.toRadians(i * 45 - 22.5);
+            float x = (float) (cx + radius * Math.cos(angle));
+            float y = (float) (cy + radius * Math.sin(angle));
+            if (i == 0) path.moveTo(x, y);
+            else path.lineTo(x, y);
+        }
+        path.close();
+        return path;
+    }
+
+    private void drawGemFacets(Canvas canvas, float cx, float cy, float radius, PlayerColor color) {
+        float innerR = radius * 0.52f;
+        Path crownPath = createGemPath(cx, cy, innerR);
+
+        // Inner Crown Facet Shader
+        tokenPaint.setShader(new LinearGradient(
+            cx - innerR, cy - innerR,
+            cx + innerR, cy + innerR,
             Color.parseColor(color.getColorHex()),
             Color.parseColor(color.getDarkHex()),
             Shader.TileMode.CLAMP
         ));
-        canvas.drawCircle(cx, cy, tokenRadius * 0.85f, tokenPaint);
+        canvas.drawPath(crownPath, tokenPaint);
         tokenPaint.setShader(null);
 
-        // Inner Highlight Dot
-        tokenPaint.setColor(Color.parseColor(color.getLightHex()));
-        canvas.drawCircle(cx - tokenRadius * 0.25f, cy - tokenRadius * 0.25f, tokenRadius * 0.25f, tokenPaint);
+        // Top Gloss Highlight Shine
+        Path shinePath = new Path();
+        double a1 = Math.toRadians(225 - 22.5);
+        double a2 = Math.toRadians(270 - 22.5);
+        double a3 = Math.toRadians(315 - 22.5);
+        shinePath.moveTo(cx, cy);
+        shinePath.lineTo((float) (cx + radius * Math.cos(a1)), (float) (cy + radius * Math.sin(a1)));
+        shinePath.lineTo((float) (cx + radius * Math.cos(a2)), (float) (cy + radius * Math.sin(a2)));
+        shinePath.lineTo((float) (cx + radius * Math.cos(a3)), (float) (cy + radius * Math.sin(a3)));
+        shinePath.close();
+
+        cellBgPaint.setColor(Color.parseColor("#80FFFFFF"));
+        canvas.drawPath(shinePath, cellBgPaint);
     }
 
     @Override

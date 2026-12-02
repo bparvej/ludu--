@@ -74,13 +74,36 @@ public class GameEngine {
 
     private void initializePlayers(int playerCount) {
         players.clear();
-        PlayerColor[] colors = PlayerColor.values();
+        PlayerColor[] colors = PlayerColor.values(); // RED (0), GREEN (1), YELLOW (2), BLUE (3)
 
-        for (int i = 0; i < playerCount; i++) {
+        for (int i = 0; i < 4; i++) {
             PlayerColor color = colors[i];
+            boolean isActive;
+            if (playerCount == 2) {
+                // Traditional 2-Player Ludo: Player 1 (Red 0) & Player 3 (Yellow 2) are active
+                isActive = (i == 0 || i == 2);
+            } else if (playerCount == 3) {
+                // 3-Player Ludo: Player 1 (Red 0), Player 2 (Green 1), Player 3 (Yellow 2) are active
+                isActive = (i == 0 || i == 1 || i == 2);
+            } else {
+                isActive = true;
+            }
+
             boolean isComputer = (gameMode == GameMode.VS_COMPUTER && i > 0);
-            String defaultName = isComputer ? "Computer " + i : "Player " + (i + 1);
-            players.add(new Player(i, defaultName, color, isComputer));
+            String[] defaultNames = {"লাল মিয়া", "সবুজ মেথলী", "নয়া মিয়া", "চান মিয়া"};
+            String defaultName = isComputer ? "Computer " + i : defaultNames[i];
+
+            Player player = new Player(i, defaultName, color, isComputer);
+            player.setActive(isActive);
+            players.add(player);
+        }
+
+        // Set initial turn to first active player
+        for (int i = 0; i < players.size(); i++) {
+            if (players.get(i).isActive()) {
+                currentPlayerIndex = i;
+                break;
+            }
         }
     }
 
@@ -214,7 +237,7 @@ public class GameEngine {
 
     public List<Token> getMovableTokens(Player player, int diceValue) {
         List<Token> movable = new ArrayList<>();
-        if (player == null || player.isFinished()) return movable;
+        if (player == null || !player.isActive() || player.isFinished()) return movable;
 
         for (Token token : player.getTokens()) {
             if (token.isFinished()) continue;
@@ -333,7 +356,7 @@ public class GameEngine {
     private List<Token> getOpponentTokensOnMainPath(Player currentPlayer, int mainPathIndex) {
         List<Token> list = new ArrayList<>();
         for (Player p : players) {
-            if (p == currentPlayer || p.isFinished()) continue;
+            if (p == currentPlayer || !p.isActive() || p.isFinished()) continue;
             for (Token t : p.getTokens()) {
                 if (t.getState() == Token.State.ON_PATH) {
                     int pathIndex = getMainPathIndex(p.getPlayerColor(), t.getStepPosition());
@@ -369,7 +392,7 @@ public class GameEngine {
         if (SAFE_STEPS_52.contains(currentPathIndex)) return false;
 
         for (Player opp : players) {
-            if (opp == player || opp.isFinished()) continue;
+            if (opp == player || !opp.isActive() || opp.isFinished()) continue;
             for (Token oppToken : opp.getTokens()) {
                 if (oppToken.getState() == Token.State.ON_PATH) {
                     int oppIndex = getMainPathIndex(opp.getPlayerColor(), oppToken.getStepPosition());
@@ -392,7 +415,7 @@ public class GameEngine {
 
         do {
             currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
-        } while (getCurrentPlayer().isFinished());
+        } while (!getCurrentPlayer().isActive() || getCurrentPlayer().isFinished());
 
         diceManager.resetConsecutiveSixes();
         currentState = State.WAIT_DICE_ROLL;
@@ -404,31 +427,22 @@ public class GameEngine {
         triggerComputerIfNecessary();
     }
 
+    public ComputerPlayer getComputerPlayer() {
+        return computerPlayer;
+    }
+
     public void triggerComputerIfNecessary() {
-        Player current = getCurrentPlayer();
-        if (current != null && current.isComputer() && !current.isFinished() && currentState != State.GAME_OVER) {
-            if (currentState == State.WAIT_DICE_ROLL) {
-                rollDice();
-            } else if (currentState == State.WAIT_TOKEN_SELECT) {
-                List<Token> movables = getMovableTokens(current, diceManager.getCurrentDiceValue());
-                Token chosen = computerPlayer.selectTokenToMove(current, movables, diceManager.getCurrentDiceValue(), aiDifficulty, this);
-                if (chosen != null) {
-                    selectTokenToMove(chosen);
-                } else {
-                    advanceTurn();
-                }
-            }
-        }
+        // Handled asynchronously in GameActivity for smooth animated UI flow
     }
 
     private boolean checkGameOver() {
-        int activeCount = 0;
+        int activeUnfinishedCount = 0;
         for (Player p : players) {
-            if (!p.isFinished()) {
-                activeCount++;
+            if (p.isActive() && !p.isFinished()) {
+                activeUnfinishedCount++;
             }
         }
-        return activeCount <= 1;
+        return activeUnfinishedCount <= 1;
     }
 
     public void restartGame() {

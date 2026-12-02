@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-79:12
-INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-79:12
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-78:12
+INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-78:12
+INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-78:12
+INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:1-78:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\parvej\.gradle\caches\transforms-4\f24bb388571a863fe3c52d0fa21a2cf6\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\parvej\.gradle\caches\transforms-4\2f17bec8238adc1bf46aa2bddb1c1bf7\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\parvej\.gradle\caches\transforms-4\49f2ae8d315730dcf0833adde653a5bd\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
@@ -65,7 +65,6 @@ MERGED from [androidx.sqlite:sqlite-framework:2.1.0] C:\Users\parvej\.gradle\cac
 MERGED from [androidx.sqlite:sqlite:2.1.0] C:\Users\parvej\.gradle\caches\transforms-4\d713db60f1d1d2700466f2549122d264\transformed\sqlite-2.1.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\parvej\.gradle\caches\transforms-4\4cb907b65448f1ae5c261b46deb18eb5\transformed\jetified-annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
 	package
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:3:5-32
 		INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml
 	android:versionName
 		INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml
@@ -74,19 +73,19 @@ MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\parvej\
 	xmlns:android
 		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.VIBRATE
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:5-66
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:5:5-66
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:22-63
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:5:22-63
 uses-permission#android.permission.INTERNET
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:5-67
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:5-67
 MERGED from [com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:24:5-67
 MERGED from [com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:24:5-67
 MERGED from [com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:\Users\parvej\.gradle\caches\transforms-4\191f69fdb47157dcc54c2f04803c79cc\transformed\jetified-play-services-measurement-sdk-api-20.1.2\AndroidManifest.xml:23:5-67
 MERGED from [com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:\Users\parvej\.gradle\caches\transforms-4\191f69fdb47157dcc54c2f04803c79cc\transformed\jetified-play-services-measurement-sdk-api-20.1.2\AndroidManifest.xml:23:5-67
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:22-64
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:6:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:5-79
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:5-79
 MERGED from [com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:25:5-79
 MERGED from [com.google.android.gms:play-services-ads-lite:23.0.0] C:\Users\parvej\.gradle\caches\transforms-4\88a07e28b7e018bdd0f9e01fa023fbfe\transformed\jetified-play-services-ads-lite-23.0.0\AndroidManifest.xml:25:5-79
 MERGED from [com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:\Users\parvej\.gradle\caches\transforms-4\191f69fdb47157dcc54c2f04803c79cc\transformed\jetified-play-services-measurement-sdk-api-20.1.2\AndroidManifest.xml:24:5-79
@@ -94,10 +93,10 @@ MERGED from [com.google.android.gms:play-services-measurement-sdk-api:20.1.2] C:
 MERGED from [androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:26:5-79
 MERGED from [androidx.work:work-runtime:2.7.0] C:\Users\parvej\.gradle\caches\transforms-4\ac6fd983f7449d1c03c1f8eb6f38f2b1\transformed\work-runtime-2.7.0\AndroidManifest.xml:26:5-79
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:8:22-76
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:7:22-76
 application
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:5-77:19
-INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:5-77:19
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:9:5-76:19
+INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:9:5-76:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\parvej\.gradle\caches\transforms-4\f24bb388571a863fe3c52d0fa21a2cf6\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\parvej\.gradle\caches\transforms-4\f24bb388571a863fe3c52d0fa21a2cf6\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\parvej\.gradle\caches\transforms-4\2f17bec8238adc1bf46aa2bddb1c1bf7\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -141,103 +140,103 @@ MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\parvej\.gradle\caches\tr
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.9.0] C:\Users\parvej\.gradle\caches\transforms-4\b06a0754b3702ea81ce4d3a9c88f93e5\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:15:9-35
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:14:9-35
 	android:label
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:13:9-41
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:12:9-41
 	android:roundIcon
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:14:9-54
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:13:9-54
 	android:icon
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:12:9-43
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-43
 	android:allowBackup
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:11:9-35
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:10:9-35
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:16:9-46
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:15:9-46
 meta-data#com.google.android.gms.ads.APPLICATION_ID
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:19:9-21:70
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:18:9-20:70
 	android:value
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:21:13-67
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:20:13-67
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:20:13-69
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:19:13-69
 activity#com.ludubhai.game.ui.SplashActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:24:9-33:20
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:23:9-32:20
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:27:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:26:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:26:13-36
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:25:13-36
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:28:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:27:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:25:13-46
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:24:13-46
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:13-32:29
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:28:13-31:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:17-69
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:17-69
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:25-66
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:29:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:17-77
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:17-77
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:31:27-74
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:30:27-74
 activity#com.ludubhai.game.ui.HomeActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:36:9-40:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:35:9-39:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:39:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:38:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:38:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:37:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:40:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:39:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:37:13-44
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:36:13-44
 activity#com.ludubhai.game.ui.PlayerSelectionActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:43:9-47:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:42:9-46:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:46:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:45:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:45:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:44:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:47:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:46:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:44:13-55
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:43:13-55
 activity#com.ludubhai.game.ui.GameActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:50:9-54:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:49:9-53:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:53:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:52:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:52:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:51:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:54:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:53:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:51:13-44
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:50:13-44
 activity#com.ludubhai.game.ui.SettingsActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:57:9-61:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:56:9-60:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:60:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:59:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:59:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:58:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:61:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:60:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:58:13-48
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:57:13-48
 activity#com.ludubhai.game.ui.RulesActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:64:9-68:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:63:9-67:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:67:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:66:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:66:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:65:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:68:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:67:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:65:13-45
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:64:13-45
 activity#com.ludubhai.game.ui.AboutActivity
-ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:71:9-75:65
+ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:70:9-74:65
 	android:screenOrientation
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:74:13-49
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:73:13-49
 	android:exported
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:73:13-37
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:72:13-37
 	android:theme
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:75:13-62
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:74:13-62
 	android:name
-		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:72:13-45
+		ADDED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml:71:13-45
 uses-sdk
 INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\parvej\StudioProjects\ludu--\app\src\main\AndroidManifest.xml

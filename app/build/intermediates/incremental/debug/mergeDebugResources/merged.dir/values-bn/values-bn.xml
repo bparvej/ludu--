@@ -31,7 +31,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"শেয়ার করুন"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g>-এর সাথে শেয়ার করুন"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"সঙ্কুচিত করুন"</string>
-    <string name="about_copyright">© ২০২৬ Ludu ভাই। সর্বস্বত্ব সংরক্ষিত।</string>
+    <string name="about_copyright">© ২০২৬ ডেভেলপ করেছেন bparvej | সর্বস্বত্ব সংরক্ষিত</string>
     <string name="about_description">লুডু ভাই হলো বাংলাদেশ ও ভারতের খেলোয়াড়দের জন্য তৈরি একটি আকর্ষণীয় ও সহজ ঐতিহ্যবাহী লুডু গেম। বন্ধুদের সাথে অফলাইনে খেলুন অথবা এআই কম্পিউটারের সাথে চ্যালেঞ্জ নিন!</string>
     <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
     <string name="about_version">ভার্সন ১.০.০</string>
@@ -41,15 +41,17 @@
     <string name="bottomsheet_action_expand_halfway">অর্ধেক প্রসারিত করুন</string>
     <string name="bottomsheet_drag_handle_clicked">টেনে আনার হ্যান্ডেলে ডবল ট্যাপ করা হয়েছে</string>
     <string name="bottomsheet_drag_handle_content_description">টেনে আনার হ্যান্ডেল</string>
+    <string name="btn_cancel">বাতিল</string>
     <string name="btn_main_menu">মূল মেনু</string>
     <string name="btn_pause">বিরতি</string>
     <string name="btn_play_again">আবার খেলুন</string>
-    <string name="btn_quit">মেনুতে ফিরুন</string>
+    <string name="btn_quit">Quit</string>
     <string name="btn_restart">পুনরায় শুরু</string>
     <string name="btn_resume">চালিয়ে যান</string>
     <string name="btn_roll">রোল</string>
     <string name="btn_start_game">খেলা শুরু করুন</string>
     <string name="btn_undo">আনডু</string>
+    <string name="btn_watch_ad">বিজ্ঞাপন দেখুন 🎬</string>
     <string name="buzzword">লুডু খেলি,\nখুশি থাকি</string>
     <string name="buzzword_single">লুডু খেলি, খুশি থাকি</string>
     <string name="character_counter_content_description">%2$dটির মধ্যে %1$dটি অক্ষর লেখা হয়েছে</string>
@@ -75,6 +77,7 @@
     <string name="common_signin_button_text_long">Google এর মাধ্যমে সাইন-ইন করুন</string>
     <string msgid="3260749812566568062" name="copy_toast_msg">"লিঙ্ক ক্লিপবোর্ডে কপি করা হয়েছে"</string>
     <string name="current_turn">%s-এর চাল</string>
+    <string name="developer_url">https://bparvej.ami.bd/</string>
     <string name="difficulty_easy">সহজ (Easy)</string>
     <string name="difficulty_hard">কঠিন (Hard)</string>
     <string name="difficulty_medium">মাঝারি (Medium)</string>
@@ -102,6 +105,7 @@
     <string name="material_timepicker_text_input_mode_description">সময় ইনপুট দেওয়ার জন্য পাঠ্য ইনপুট মোডে যান।</string>
     <string name="msg_no_undo_available">আনডু করার মতো পূর্ববর্তী চাল নেই!</string>
     <string name="msg_offline_undo">অনলাইন না থাকলে আনডু (Undo) করা যাবে না! ইন্টারনেট চালু করুন।</string>
+    <string name="msg_undo_dialog">একটি ছোট ভিডিও বিজ্ঞাপন দেখে আপনার শেষ চাল ফেরত নিন এবং আবার খেলার সুযোগ পান!</string>
     <string name="mtrl_badge_numberless_content_description">নতুন বিজ্ঞপ্তি</string>
     <string name="mtrl_chip_close_icon_content_description">%1$s সরিয়ে দিন</string>
     <string name="mtrl_exceed_max_badge_number_content_description" ns2:ignore="PluralsCandidate">%1$dটির বেশি নতুন বিজ্ঞপ্তি</string>
@@ -158,10 +162,10 @@
     <string name="offline_opt_in_message">আমরা বিজ্ঞাপনদাতার সাইটে লিঙ্ক সহ একটি বিজ্ঞপ্তি পাঠাব।</string>
     <string name="offline_opt_in_title">আপনি আবার যখন অনলাইন হবেন তখন বিজ্ঞাপনে ক্লিক করুন।</string>
     <string name="password_toggle_content_description">পাসওয়ার্ড দেখান</string>
-    <string name="player_1">লাল খেলোয়াড়</string>
-    <string name="player_2">সবুজ খেলোয়াড়</string>
-    <string name="player_3">হলুদ খেলোয়াড়</string>
-    <string name="player_4">নীল খেলোয়াড়</string>
+    <string name="player_1">লাল মিয়া</string>
+    <string name="player_2">সবুজ মেথলী</string>
+    <string name="player_3">নয়া মিয়া</string>
+    <string name="player_4">চান মিয়া</string>
     <string name="player_count_2">২ জন খেলোয়াড়</string>
     <string name="player_count_3">৩ জন খেলোয়াড়</string>
     <string name="player_count_4">৪ জন খেলোয়াড়</string>
@@ -197,10 +201,11 @@
     <string name="status_three_sixes">পরপর ৩টি ৬! চাল বাতিল।</string>
     <string name="title_about">লুডু ভাই সম্পর্কে</string>
     <string name="title_pass_and_play">পাস অ্যান্ড প্লে (অফলাইন)</string>
-    <string name="title_paused">খেলা সাময়িক স্থগিত</string>
+    <string name="title_paused">গেম থেকে বের হবেন?</string>
     <string name="title_play_vs_computer">কম্পিউটারের সাথে খেলুন</string>
     <string name="title_rules">গেম নিয়মাবলী</string>
     <string name="title_settings">সেটিংস</string>
+    <string name="title_undo_dialog">চাল ফেরত নিবেন?</string>
     <string name="title_victory">খেলা শেষ!</string>
     <string name="watermark_label_prefix">AdMob - </string>
     <string name="winner_announcement">🎉 %s বিজয়ী হয়েছেন! 🎉</string>

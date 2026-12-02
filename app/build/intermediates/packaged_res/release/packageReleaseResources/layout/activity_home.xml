@@ -14,16 +14,16 @@
         android:layout_height="wrap_content"
         android:text="@string/lang_bengali"
         android:textColor="@color/gold"
-        app:strokeColor="@color/gold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="@color/gold" />
 
     <!-- App Title Header -->
     <TextView
         android:id="@+id/tv_home_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:text="@string/app_name"
         android:textColor="@color/gold"
         android:textSize="36sp"
@@ -32,7 +32,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btn_lang_switch" />
 
-    <!-- Buzzword Banner -->
+    <!-- Buzzword Banner: "লুডু খেলি, খুশি থাকি" -->
     <TextView
         android:id="@+id/tv_home_buzzword"
         android:layout_width="wrap_content"
@@ -47,19 +47,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_home_title" />
 
-    <!-- Menu Buttons Container -->
+    <!-- Menu Buttons Container with Vector Icons -->
     <LinearLayout
         android:id="@+id/ll_menu_container"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="24dp"
-        app:layout_constraintBottom_toTopOf="@+id/ad_container"
+        app:layout_constraintBottom_toTopOf="@+id/tv_footer_credits"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_home_buzzword">
 
-        <!-- Pass & Play Button -->
+        <!-- Local Pass & Play Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_pass_play"
             android:layout_width="match_parent"
@@ -70,7 +70,11 @@
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:cornerRadius="28dp" />
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_pass_play"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/text_primary" />
 
         <!-- Play vs Computer Button -->
         <com.google.android.material.button.MaterialButton
@@ -83,7 +87,11 @@
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:cornerRadius="28dp" />
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_bot"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/text_primary" />
 
         <!-- Settings Button -->
         <com.google.android.material.button.MaterialButton
@@ -95,7 +103,11 @@
             android:text="@string/title_settings"
             android:textColor="@color/text_primary"
             android:textSize="16sp"
-            app:cornerRadius="26dp" />
+            app:cornerRadius="26dp"
+            app:icon="@drawable/ic_settings"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/text_primary" />
 
         <!-- Rules Button -->
         <com.google.android.material.button.MaterialButton
@@ -108,6 +120,10 @@
             android:textColor="@color/text_primary"
             android:textSize="16sp"
             app:cornerRadius="25dp"
+            app:icon="@drawable/ic_rules"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/text_primary"
             app:strokeColor="@color/text_secondary" />
 
         <!-- About Button -->
@@ -118,11 +134,33 @@
             android:layout_height="48dp"
             android:text="@string/title_about"
             android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            app:icon="@drawable/ic_about"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/text_secondary" />
 
     </LinearLayout>
 
-    <!-- AdMob Banner Container Scope (Monetization Scope) -->
+    <!-- Clickable Footer Credits -->
+    <TextView
+        android:id="@+id/tv_footer_credits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="4dp"
+        android:text="@string/about_copyright"
+        android:textColor="@color/gold"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/ad_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- AdMob Banner Container Scope -->
     <FrameLayout
         android:id="@+id/ad_container"
         android:layout_width="match_parent"

@@ -26,9 +26,11 @@ public class GameEngineTest {
     @Test
     public void testPlayerInitialization() {
         List<Player> players = engine.getPlayers();
-        Assert.assertEquals(2, players.size());
-        Assert.assertEquals(4, players.get(0).getTokens().size());
-        Assert.assertEquals(4, players.get(1).getTokens().size());
+        Assert.assertEquals(4, players.size()); // 4 quadrant slots
+        Assert.assertTrue(players.get(0).isActive()); // Player 1 (Red) Active
+        Assert.assertFalse(players.get(1).isActive()); // Player 2 (Green) Inactive
+        Assert.assertTrue(players.get(2).isActive()); // Player 3 (Yellow) Active
+        Assert.assertFalse(players.get(3).isActive()); // Player 4 (Blue) Inactive
     }
 
     @Test
@@ -55,7 +57,7 @@ public class GameEngineTest {
         int indexRedStart = engine.getMainPathIndex(engine.getPlayers().get(0).getPlayerColor(), 0);
         Assert.assertEquals(0, indexRedStart);
 
-        int indexGreenStart = engine.getMainPathIndex(engine.getPlayers().get(1).getPlayerColor(), 0);
-        Assert.assertEquals(13, indexGreenStart);
+        int indexYellowStart = engine.getMainPathIndex(engine.getPlayers().get(2).getPlayerColor(), 0);
+        Assert.assertEquals(26, indexYellowStart);
     }
 }
