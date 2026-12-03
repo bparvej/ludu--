@@ -1,21 +1,27 @@
 # Changelog — Ludu ভাই
 
-All notable changes to the **Ludu ভাই** project will be documented in this file.
+All notable changes to **Ludu ভাই** will be documented in this file.
 
-## [1.0.0] - Production Play Store Release
+## [2.0.0] - Premium Gaming Experience Upgrade
 
-### Added & Enhanced
-- **Default Player Names**:
-  - Red (Player 1): **লাল মিয়া**
-  - Green (Player 2): **সবুজ মেথলী**
-  - Yellow (Player 3): **নয়া মিয়া**
-  - Blue (Player 4): **চান মিয়া**
-- **2-Player Default Match**: 2-player mode defaults to **লাল মিয়া (Red 0)** vs **নয়া মিয়া (Yellow 2)** across opposite diagonal corners.
-- **Gaming-Styled Undo Rewarded Ad Dialog**: Custom dark card modal (`dialog_undo_ad.xml` & `UndoAdDialog.java`) prompting users to watch a video ad before undoing a move.
-- **Interstitial Ads on Match Exit**: Interstitial ad served when quitting a match or returning to menu after game over.
-- **3D Diamond / Gem Tokens**: Multi-faceted ruby, emerald, topaz, and sapphire gem tokens with metallic gold borders.
-- **Crown Watermark**: Golden royal crown watermark rendered at the center of the board.
-- **Vector 3D Dice View (`DiceView`)**: Custom view rendering traditional dot pips (1-6) with breathing idle animation and 500ms 3D roll shuffling.
-- **Quadrant Player Controls**: Dice, roll button, and undo button positioned directly adjacent to each player's court corner.
-- **Automated Gameplay Mechanics**: Auto-move for single valid token choices, and auto-shift turn when no valid moves exist.
-- **Signed Play Store Artifacts**: Generated 2048-bit RSA release keystore (`keystore/ludubhai_release.jks`) and produced signed `app-release.apk` and `app-release.aab`.
+### Added
+- **Default Token Theme**: Set **Fun Candy 🍬** (`FUN_COLLECTION`) as default token collection.
+- **New Board Themes**:
+  - `Wooden Board 🪵` (Warm teak/oak wood texture background with polished grain borders)
+  - `Space Galaxy 🌌` (Deep space cosmos background with glowing starlight grid)
+- **New Token Collections**:
+  - `Carved Wood 🪵` (Organic carved wooden game pieces with natural grain rings)
+  - `Polished Marble 🔮` (Smooth polished marble stone tokens with glossy inner veins)
+- **Premium Rewarded Ad Theme Unlocking**:
+  - `Neon Gaming 🔒` board theme and `Neon Cyber 🔒` token theme require watching a short video ad to unlock permanently.
+- **5 Selectable Board Themes**: `Classic`, `Classic Deluxe`, `Wooden Board`, `Nature Park`, `Royal Castle`, `Space Galaxy`, `Neon Gaming 🔒`.
+- **6 Selectable Token Collections**: `Fun Candy 🍬 (Default)`, `Classic Glossy`, `Royal Gems`, `Carved Wood`, `Polished Marble`, `Neon Cyber 🔒`.
+- **5 Selectable Dice Collections**: `Classic White`, `Royal Gold`, `Colorful Gaming`, `Neon Cyber`, `Minimal Flat`.
+- **Token Movement Animations & Parabolic Jump Curves**: Smooth step-by-step movement with arc elevation (`sin(fraction * PI)`), soft landing shadow, and step dust trail.
+- **Particle Effects Engine (`GameEffectsManager.java`)**: Selection pulse rings, capture star bursts, safe-zone sparkles, home entry flares, and victory confetti.
+- **Audio & BGM Controls (`BgmManager.java`)**: Background music player with independent volume slider and mute toggle.
+- **Redesigned Settings Screen (`SettingsActivity.java`)**: Categorized settings (Appearance, Animations & Speed, Audio & SFX/BGM Sliders, Haptics, Gameplay Rules, and Reset to Defaults with confirmation modal).
+
+### Improved
+- **Symmetrical Quadrant Controls**: Board and player court controls positioned symmetrically adjacent to all 4 courts (Red, Green, Yellow, Blue).
+- **Target SDK**: Updated to Target SDK 36 and Minimum SDK 24.

@@ -6,13 +6,14 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
+
+import com.ludubhai.game.theme.DiceTheme;
+import com.ludubhai.game.theme.GameThemeManager;
 
 import java.util.Random;
 
@@ -23,6 +24,7 @@ public class DiceView extends View {
     private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final RectF diceBounds = new RectF();
     private final Random random = new Random();
@@ -33,7 +35,6 @@ public class DiceView extends View {
     private float pulseScale = 1.0f;
     private float rotationAngle = 0.0f;
     private boolean isRolling = false;
-    private boolean isIdleActive = false;
 
     public DiceView(Context context) {
         super(context);
@@ -52,11 +53,10 @@ public class DiceView extends View {
 
     private void init() {
         borderPaint.setStyle(Paint.Style.STROKE);
-        borderPaint.setColor(Color.parseColor("#FFD700"));
         borderPaint.setStrokeWidth(6f);
 
-        shadowPaint.setColor(Color.parseColor("#40000000"));
-        dotPaint.setColor(Color.parseColor("#222222"));
+        glowPaint.setStyle(Paint.Style.STROKE);
+        glowPaint.setStrokeWidth(12f);
 
         setupIdleAnimator();
     }
@@ -84,7 +84,6 @@ public class DiceView extends View {
 
     public void setIdleActive(boolean active) {
         if (isRolling) return;
-        this.isIdleActive = active;
         if (active) {
             if (!idleAnimator.isRunning()) idleAnimator.start();
         } else {
@@ -106,7 +105,7 @@ public class DiceView extends View {
         rollAnimator.addUpdateListener(animation -> {
             float fraction = animation.getAnimatedFraction();
             rotationAngle = fraction * 360f;
-            pulseScale = 1.0f + 0.15f * (float) Math.sin(fraction * Math.PI);
+            pulseScale = 1.0f + 0.18f * (float) Math.sin(fraction * Math.PI);
             diceValue = random.nextInt(6) + 1; // Shuffling dots
             invalidate();
         });
@@ -141,6 +140,8 @@ public class DiceView extends View {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
 
+        DiceTheme theme = GameThemeManager.getInstance(getContext()).getActiveDiceTheme();
+
         float w = getWidth();
         float h = getHeight();
 
@@ -154,32 +155,36 @@ public class DiceView extends View {
         diceBounds.set(margin, margin, w - margin, h - margin);
 
         // Shadow
+        shadowPaint.setColor(theme.getShadowColor());
         canvas.drawRoundRect(diceBounds.left + 4f, diceBounds.top + 6f, diceBounds.right + 4f, diceBounds.bottom + 6f, 20f, 20f, shadowPaint);
 
-        // Body Gradient
-        bgPaint.setShader(new LinearGradient(
-            0, 0, w, h,
-            Color.parseColor("#FFFFFF"),
-            Color.parseColor("#F0F0F0"),
-            Shader.TileMode.CLAMP
-        ));
+        // Six Roll Celebration Glow
+        if (diceValue == 6 && !isRolling) {
+            glowPaint.setColor(theme.getGlowColor());
+            glowPaint.setAlpha(180);
+            canvas.drawRoundRect(diceBounds.left - 4f, diceBounds.top - 4f, diceBounds.right + 4f, diceBounds.bottom + 4f, 24f, 24f, glowPaint);
+        }
+
+        // Body
+        bgPaint.setColor(theme.getBgColor());
+        borderPaint.setColor(theme.getBorderColor());
+
         canvas.drawRoundRect(diceBounds, 20f, 20f, bgPaint);
         canvas.drawRoundRect(diceBounds, 20f, 20f, borderPaint);
 
-        // Draw Dots / Pips
-        drawPips(canvas, diceBounds);
+        // Draw Pips
+        drawPips(canvas, diceBounds, theme);
 
         canvas.restore();
     }
 
-    private void drawPips(Canvas canvas, RectF bounds) {
+    private void drawPips(Canvas canvas, RectF bounds, DiceTheme theme) {
         float cx = bounds.centerX();
         float cy = bounds.centerY();
         float r = bounds.width() * 0.10f;
         float offset = bounds.width() * 0.25f;
 
-        // Custom pip colors: 1 has big red pip, others dark grey
-        dotPaint.setColor(diceValue == 1 ? Color.parseColor("#E53935") : Color.parseColor("#222222"));
+        dotPaint.setColor(theme.getDotColor());
 
         switch (diceValue) {
             case 1:

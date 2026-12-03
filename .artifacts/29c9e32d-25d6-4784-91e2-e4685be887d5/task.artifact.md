@@ -1,0 +1,24 @@
+# Tasks — Ludu ভাই Premium Gaming Experience Upgrade (V2.0)
+
+- `[x]` Core Theme Architecture & Preferences
+  - `[x]` Create `BoardTheme.java` (Classic, Classic Deluxe, Nature Park, Royal Castle, Neon Gaming)
+  - `[x]` Create `TokenTheme.java` (Classic Glossy, Royal Collection, Fun Collection, Neon Collection)
+  - `[x]` Create `DiceTheme.java` (Classic White, Royal Gold, Colorful Gaming, Neon, Minimal Flat)
+  - `[x]` Create `GameThemeManager.java`
+  - `[x]` Update `GamePreferences.java` with theme keys, animation toggles, speed mode, SFX/BGM volumes, haptic settings, and resetToDefaults()
+- `[x]` Audio, BGM & Haptics Engine
+  - `[x]` Create `BgmManager.java` for looping background music with volume control
+  - `[x]` Update `SoundManager.java` for all game actions
+  - `[x]` Update `VibrationManager.java` for haptic feedback triggers
+- `[x]` Particle Effects & Animations
+  - `[x]` Create `GameEffectsManager.java` for selection glow, step trails, capture bursts, safe sparkles, six celebrations, home flares, confetti
+  - `[x]` Update `GameBoardView.java` with 5 board themes, 4 token collections, parabolic jump curves, landing shadows, and particle effects
+  - `[x]` Update `DiceView.java` with 5 dice themes, 3D shuffle roll animation, and 6 celebration aura
+- `[x]` Redesigned Settings & Preview System
+  - `[x]` Redesign `activity_settings.xml` & `SettingsActivity.java` with theme selectors, live theme preview card, animation controls, audio sliders, haptic toggle, and reset confirmation
+  - `[x]` Update `GameActivity.java` for live theme rendering and BGM lifecycle
+- `[x]` Complete Documentation Suite
+  - `[x]` Update `README.md`, `docs/FEATURES.md`, `docs/ASSET_GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/SETTINGS.md`, `docs/TESTING.md`, `CHANGELOG.md`, `DEVELOPMENT.md`
+- `[x]` Verification & Release Build
+  - `[x]` Run unit tests (`./gradlew.bat test`)
+  - `[x]` Build signed release AAB & APK (`./gradlew.bat bundleRelease assembleRelease`)

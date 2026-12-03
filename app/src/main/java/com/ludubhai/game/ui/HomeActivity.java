@@ -30,6 +30,11 @@ public class HomeActivity extends AppCompatActivity {
         preferences = new GamePreferences(this);
         soundManager = SoundManager.getInstance(this);
 
+        TextView tvHomeVersion = findViewById(R.id.tv_home_version);
+        if (tvHomeVersion != null) {
+            tvHomeVersion.setText(SplashActivity.getAppVersion(this));
+        }
+
         setupButtons();
         setupAdContainer();
         setupFooterCredits();

@@ -20,6 +20,11 @@ public class AboutActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_about_back).setOnClickListener(v -> finish());
 
+        TextView tvAboutVersion = findViewById(R.id.tv_about_version);
+        if (tvAboutVersion != null) {
+            tvAboutVersion.setText(getString(R.string.about_version) + " (" + SplashActivity.getAppVersion(this) + ")");
+        }
+
         TextView tvFooter = findViewById(R.id.tv_footer_credits);
         if (tvFooter != null) {
             tvFooter.setOnClickListener(v -> {

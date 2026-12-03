@@ -53,13 +53,13 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
+        android:paddingVertical="2dp"
         android:text="@string/status_roll_dice"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@+id/ll_top_bar" />
 
-    <!-- RED PLAYER COURT CONTROLS (Top-Left) -->
+    <!-- RED PLAYER COURT CONTROLS (Top-Left, Above Board) -->
     <LinearLayout
         android:id="@+id/ll_red_control"
         android:layout_width="wrap_content"
@@ -68,7 +68,9 @@
         android:orientation="horizontal"
         android:padding="4dp"
         app:layout_constraintBottom_toTopOf="@+id/game_board_view"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_status_msg"
+        app:layout_constraintVertical_chainStyle="packed">
 
         <com.ludubhai.game.ui.view.DiceView
             android:id="@+id/dice_red"
@@ -97,7 +99,7 @@
             app:tint="@color/gold" />
     </LinearLayout>
 
-    <!-- GREEN PLAYER COURT CONTROLS (Top-Right) -->
+    <!-- GREEN PLAYER COURT CONTROLS (Top-Right, Above Board) -->
     <LinearLayout
         android:id="@+id/ll_green_control"
         android:layout_width="wrap_content"
@@ -106,7 +108,9 @@
         android:orientation="horizontal"
         android:padding="4dp"
         app:layout_constraintBottom_toTopOf="@+id/game_board_view"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_status_msg"
+        app:layout_constraintVertical_chainStyle="packed">
 
         <ImageButton
             android:id="@+id/btn_undo_green"
@@ -141,13 +145,14 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="4dp"
         app:layout_constraintBottom_toTopOf="@+id/ll_blue_control"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_status_msg" />
+        app:layout_constraintTop_toBottomOf="@+id/ll_red_control" />
 
-    <!-- BLUE PLAYER COURT CONTROLS (Bottom-Left) -->
+    <!-- BLUE PLAYER COURT CONTROLS (Bottom-Left, Directly Below Board) -->
     <LinearLayout
         android:id="@+id/ll_blue_control"
         android:layout_width="wrap_content"
@@ -156,7 +161,8 @@
         android:orientation="horizontal"
         android:padding="4dp"
         app:layout_constraintBottom_toTopOf="@+id/ad_game_container"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/game_board_view">
 
         <com.ludubhai.game.ui.view.DiceView
             android:id="@+id/dice_blue"
@@ -185,7 +191,7 @@
             app:tint="@color/gold" />
     </LinearLayout>
 
-    <!-- YELLOW PLAYER COURT CONTROLS (Bottom-Right) -->
+    <!-- YELLOW PLAYER COURT CONTROLS (Bottom-Right, Directly Below Board) -->
     <LinearLayout
         android:id="@+id/ll_yellow_control"
         android:layout_width="wrap_content"
@@ -194,7 +200,8 @@
         android:orientation="horizontal"
         android:padding="4dp"
         app:layout_constraintBottom_toTopOf="@+id/ad_game_container"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/game_board_view">
 
         <ImageButton
             android:id="@+id/btn_undo_yellow"

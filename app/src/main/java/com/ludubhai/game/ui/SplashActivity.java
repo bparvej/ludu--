@@ -1,6 +1,7 @@
 package com.ludubhai.game.ui;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -17,6 +18,15 @@ import com.ludubhai.game.util.LanguageHelper;
 @SuppressLint("CustomSplashScreen")
 public class SplashActivity extends AppCompatActivity {
 
+    public static String getAppVersion(Context context) {
+        try {
+            String versionName = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+            return "v" + versionName;
+        } catch (Exception e) {
+            return "v1.1.7";
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         LanguageHelper.applyLanguage(this);
@@ -25,6 +35,11 @@ public class SplashActivity extends AppCompatActivity {
 
         AdManager.getInstance().initialize(this);
         AdManager.getInstance().preloadRewardedAd(this, null);
+
+        TextView tvVersion = findViewById(R.id.tv_splash_version);
+        if (tvVersion != null) {
+            tvVersion.setText(getAppVersion(this));
+        }
 
         setupFooterCredits();
 

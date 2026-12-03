@@ -66,8 +66,29 @@
     <string name="btn_quit">Quit</string>
 
     <!-- Settings Screen -->
-    <string name="setting_sound">Sound Effects</string>
-    <string name="setting_vibration">Vibration</string>
+    <string name="setting_header_appearance">Appearance &amp; Themes</string>
+    <string name="setting_board_theme">Board Theme</string>
+    <string name="setting_token_theme">Token Collection</string>
+    <string name="setting_dice_theme">Dice Design</string>
+
+    <string name="setting_header_animation">Animation Controls</string>
+    <string name="setting_animations_enabled">Enable Movement Animations</string>
+    <string name="setting_movement_speed">Token Speed</string>
+    <string name="speed_slow">Slow</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Fast</string>
+    <string name="setting_dice_animation">3D Dice Roll Animation</string>
+    <string name="setting_particle_effects">Particle &amp; Celebration Effects</string>
+
+    <string name="setting_header_audio">Audio Controls</string>
+    <string name="setting_sound">Sound Effects (SFX)</string>
+    <string name="setting_sfx_volume">Sound Effects Volume</string>
+    <string name="setting_bgm_enabled">Background Music (BGM)</string>
+    <string name="setting_bgm_volume">Music Volume</string>
+
+    <string name="setting_header_feedback">Haptic Feedback</string>
+    <string name="setting_vibration">Vibration Feedback</string>
+
     <string name="setting_language">Language</string>
     <string name="lang_english">English</string>
     <string name="lang_bengali">বাংলা (Bengali)</string>
@@ -77,8 +98,13 @@
     <string name="rule_extra_turn_capture">Extra turn on token capture</string>
     <string name="rule_extra_turn_home">Extra turn on home reach</string>
 
+    <string name="btn_reset_defaults">Reset to Defaults</string>
+    <string name="title_reset_confirm">Reset All Settings?</string>
+    <string name="msg_reset_confirm">Are you sure you want to restore all settings to default values?</string>
+    <string name="btn_confirm">Reset</string>
+
     <!-- About Screen -->
-    <string name="about_version">Version 1.0.0</string>
+    <string name="about_version">Version 1.0.4</string>
     <string name="about_description">Ludu ভাই is a traditional South Asian Ludo game designed for players in Bangladesh and India. Enjoy offline pass-and-play with friends or challenge smart AI bots!</string>
     <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
     <string name="about_copyright">© 2026 Developed by bparvej | All Rights Reserved</string>

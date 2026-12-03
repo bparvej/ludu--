@@ -1,146 +1,154 @@
 [
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_gem_green.png.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/gem_green.png"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_yellow.png.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_yellow.png"
+    },
+    {
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_button_click.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\button_click.wav"
     },
     {
         "merged": "com.ludubhai.game.app-release-40:/layout_activity_home.xml.flat",
         "source": "com.ludubhai.game.app-main-41:/layout/activity_home.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_card_rounded.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_card_rounded.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\mipmap-anydpi-v26\\ic_launcher.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/raw_home_enter.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/home_enter.wav"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_blue.png.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_blue.png"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_launcher_background.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_rules.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_rules.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_button_blue.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_button_blue.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_settings.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/raw_win_game.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/win_game.wav"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_button_orange.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_button_orange.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_dialog_undo_ad.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/dialog_undo_ad.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_undo.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_undo.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_gem_yellow.png.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/gem_yellow.png"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_win_game.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\win_game.wav"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/raw_token_move.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/token_move.wav"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_card_rounded.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_card_rounded.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_dialog_game_result.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/dialog_game_result.xml"
-    },
-    {
-        "merged": "com.ludubhai.game.app-release-40:/raw_token_capture.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/token_capture.wav"
-    },
-    {
-        "merged": "com.ludubhai.game.app-release-40:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/mipmap-anydpi-v26/ic_launcher.xml"
-    },
-    {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_undo.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_undo.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_button_green.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_button_green.xml"
     },
     {
         "merged": "com.ludubhai.game.app-release-40:/layout_activity_splash.xml.flat",
         "source": "com.ludubhai.game.app-main-41:/layout/activity_splash.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_about.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_about.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_home.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_home.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_button_green.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_button_green.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_game.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_game.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_dice_frame.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_dice_frame.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_dialog_undo_ad.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\dialog_undo_ad.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_splash_gradient.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_splash_gradient.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_about.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_about.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/raw_dice_roll.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/dice_roll.wav"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_settings.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_settings.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_dialog_pause.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/dialog_pause.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_player_selection.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_player_selection.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_pass_play.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_pass_play.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_rules.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_rules.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_about.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_about.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_rules.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_rules.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_token_capture.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\token_capture.wav"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_bg_button_orange.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/bg_button_orange.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_player_selection.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_player_selection.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_game.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_game.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_bot.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_bot.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_gem_blue.png.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/gem_blue.png"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_launcher_background.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/raw_button_click.wav.flat",
-        "source": "com.ludubhai.game.app-main-41:/raw/button_click.wav"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_about.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_about.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_red.png.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_red.png"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_green.png.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_green.png"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_pass_play.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_pass_play.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_splash_gradient.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_splash_gradient.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_gem_red.png.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/gem_red.png"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_dialog_pause.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\dialog_pause.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_bot.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_bot.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_dialog_game_result.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\dialog_game_result.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_home_enter.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\home_enter.wav"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_settings.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_settings.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_dice_roll.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\dice_roll.wav"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_settings.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_settings.xml"
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_button_blue.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_button_blue.xml"
+    },
+    {
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_rules.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_token_move.wav.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\token_move.wav"
+    },
+    {
+        "merged": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_dice_frame.xml.flat",
+        "source": "C:\\Users\\parvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_dice_frame.xml"
     }
 ]

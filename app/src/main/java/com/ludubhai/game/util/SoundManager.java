@@ -3,7 +3,6 @@ package com.ludubhai.game.util;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
-import android.os.Build;
 import android.util.Log;
 
 import com.ludubhai.game.R;
@@ -26,7 +25,6 @@ public class SoundManager {
 
     private SoundPool soundPool;
     private final Map<Sound, Integer> soundMap = new HashMap<>();
-    private boolean loaded = false;
     private final GamePreferences preferences;
 
     private SoundManager(Context context) {
@@ -41,12 +39,6 @@ public class SoundManager {
                 .setMaxStreams(6)
                 .setAudioAttributes(audioAttributes)
                 .build();
-
-        soundPool.setOnLoadCompleteListener((soundPool1, sampleId, status) -> {
-            if (status == 0) {
-                loaded = true;
-            }
-        });
 
         loadSounds(context);
     }
@@ -76,9 +68,12 @@ public class SoundManager {
             return;
         }
 
+        float vol = preferences.getSfxVolume() / 100.0f;
+        if (vol <= 0f) return;
+
         Integer soundId = soundMap.get(sound);
-        if (soundId != null && soundId != 0) {
-            soundPool.play(soundId, 1.0f, 1.0f, 1, 0, 1.0f);
+        if (soundId != null && soundId != 0 && soundPool != null) {
+            soundPool.play(soundId, vol, vol, 1, 0, 1.0f);
         }
     }
 

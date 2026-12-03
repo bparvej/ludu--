@@ -77,6 +77,24 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        com.ludubhai.game.theme.GameThemeManager.getInstance(this).reloadThemes();
+        if (gameBoardView != null) gameBoardView.invalidate();
+        if (diceRed != null) diceRed.invalidate();
+        if (diceGreen != null) diceGreen.invalidate();
+        if (diceYellow != null) diceYellow.invalidate();
+        if (diceBlue != null) diceBlue.invalidate();
+        com.ludubhai.game.util.BgmManager.getInstance(this).startBgm();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        com.ludubhai.game.util.BgmManager.getInstance(this).stopBgm();
+    }
+
     private void initViews() {
         gameBoardView = findViewById(R.id.game_board_view);
         tvTurnHeader = findViewById(R.id.tv_turn_header);
@@ -474,6 +492,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     @Override
     protected void onPause() {
         super.onPause();
+        com.ludubhai.game.util.BgmManager.getInstance(this).pauseBgm();
         GameStateManager.saveGame(this, engine);
     }
 }

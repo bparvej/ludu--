@@ -47,6 +47,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_home_title" />
 
+    <!-- Version Display Tag -->
+    <TextView
+        android:id="@+id/tv_home_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="v1.1.7"
+        android:textColor="@color/gold"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_home_buzzword" />
+
     <!-- Menu Buttons Container with Vector Icons -->
     <LinearLayout
         android:id="@+id/ll_menu_container"
@@ -57,7 +71,7 @@
         app:layout_constraintBottom_toTopOf="@+id/tv_footer_credits"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_home_buzzword">
+        app:layout_constraintTop_toBottomOf="@+id/tv_home_version">
 
         <!-- Local Pass & Play Button -->
         <com.google.android.material.button.MaterialButton
