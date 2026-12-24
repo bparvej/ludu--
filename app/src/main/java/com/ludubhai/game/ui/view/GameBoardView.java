@@ -61,6 +61,8 @@ public class GameBoardView extends View {
     // Animation state
     private Token animatingToken;
     private PointF animatedTokenPos;
+    private Token animatingCapturedToken;
+    private PointF animatedCapturedTokenPos;
 
     // Coordinates cache for 52 main path steps & home stretches
     private final PointF[] mainPathCoords = new PointF[52];
@@ -474,6 +476,8 @@ public class GameBoardView extends View {
 
                 if (token == animatingToken && animatedTokenPos != null) {
                     basePos = animatedTokenPos;
+                } else if (token == animatingCapturedToken && animatedCapturedTokenPos != null) {
+                    basePos = animatedCapturedTokenPos;
                 } else {
                     basePos = getTokenPosition(token.getPlayerColor(), token);
                 }
@@ -574,6 +578,57 @@ public class GameBoardView extends View {
         });
 
         animator.start();
+    }
+
+    public void animateCapturedTokenReturn(Token capturedToken, PointF startPos, Runnable audio, Runnable onComplete) {
+        if (capturedToken == null || startPos == null) {
+            if (onComplete != null) onComplete.run();
+            return;
+        }
+
+        PointF targetPos = getTokenPosition(capturedToken.getPlayerColor(), capturedToken);
+
+        animatingCapturedToken = capturedToken;
+        animatedCapturedTokenPos = new PointF(startPos.x, startPos.y);
+
+        if (audio != null) audio.run();
+        triggerCaptureBurst(startPos);
+
+        ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        animator.setDuration(500);
+        animator.setInterpolator(new AccelerateDecelerateInterpolator());
+
+        animator.addUpdateListener(animation -> {
+            float fraction = animation.getAnimatedFraction();
+            animatedCapturedTokenPos = new PointF(
+                startPos.x + (targetPos.x - startPos.x) * fraction,
+                startPos.y + (targetPos.y - startPos.y) * fraction
+            );
+            if (preferences.isParticleEffectsEnabled()) {
+                effectsManager.addStepTrail(animatedCapturedTokenPos, Color.parseColor(capturedToken.getPlayerColor().getColorHex()));
+            }
+            invalidate();
+        });
+
+        animator.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator animation) {
+                animatingCapturedToken = null;
+                animatedCapturedTokenPos = null;
+                invalidate();
+                if (onComplete != null) onComplete.run();
+            }
+        });
+
+        animator.start();
+    }
+
+    public PointF getMainPathCoord(PlayerColor color, int stepPosition) {
+        if (stepPosition >= 0 && stepPosition <= 50) {
+            int mainIndex = (color.getStartStepIndex() + stepPosition) % 52;
+            return mainPathCoords[mainIndex];
+        }
+        return new PointF(boardSize / 2f, boardSize / 2f);
     }
 
     private PointF getTokenPosition(Player player, Token token) {

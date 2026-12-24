@@ -17,6 +17,7 @@ public class AboutActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         findViewById(R.id.btn_about_back).setOnClickListener(v -> finish());
 

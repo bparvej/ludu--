@@ -23,7 +23,7 @@ public class GameEngine {
 
     public interface GameEngineListener {
         void onDiceRolled(Player player, int diceValue, boolean extraTurn);
-        void onTokenMoved(Player player, Token token, int fromStep, int toStep, boolean captured, boolean reachedHome);
+        void onTokenMoved(Player player, Token token, int fromStep, int toStep, Token capturedToken, boolean reachedHome);
         void onTurnChanged(Player player);
         void onNoValidMoves(Player player, int diceValue);
         void onThreeSixesPenalty(Player player);
@@ -279,11 +279,12 @@ public class GameEngine {
         currentState = State.ANIMATING_MOVE;
 
         // Apply movement
-        boolean captured = applyTokenMove(current, token, toStep);
+        Token capturedToken = applyTokenMove(current, token, toStep);
+        boolean captured = (capturedToken != null);
         boolean reachedHome = (toStep == 56);
 
         if (listener != null) {
-            listener.onTokenMoved(current, token, fromStep, toStep, captured, reachedHome);
+            listener.onTokenMoved(current, token, fromStep, toStep, capturedToken, reachedHome);
         }
 
         // Check player victory
@@ -314,8 +315,8 @@ public class GameEngine {
         return true;
     }
 
-    private boolean applyTokenMove(Player player, Token token, int toStep) {
-        boolean captured = false;
+    private Token applyTokenMove(Player player, Token token, int toStep) {
+        Token capturedToken = null;
 
         if (token.isInHomeBase()) {
             token.setState(Token.State.ON_PATH);
@@ -338,14 +339,13 @@ public class GameEngine {
             if (!SAFE_STEPS_52.contains(mainPathIndex)) {
                 List<Token> opponentsOnCell = getOpponentTokensOnMainPath(player, mainPathIndex);
                 if (opponentsOnCell.size() == 1) {
-                    Token opponentToken = opponentsOnCell.get(0);
-                    opponentToken.resetToHome();
-                    captured = true;
+                    capturedToken = opponentsOnCell.get(0);
+                    capturedToken.resetToHome();
                 }
             }
         }
 
-        return captured;
+        return capturedToken;
     }
 
     public int getMainPathIndex(PlayerColor color, int stepPosition) {

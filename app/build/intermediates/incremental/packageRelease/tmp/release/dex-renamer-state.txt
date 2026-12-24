@@ -1,6 +1,6 @@
-#Thu Dec 03 13:58:24 BDT 2026
-base.0=C\:\\Users\\parvej\\StudioProjects\\ludu--\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
-base.1=C\:\\Users\\parvej\\StudioProjects\\ludu--\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes2.dex
+#Thu Dec 24 16:14:05 BDT 2026
+base.0=F\:\\repo\\ludu--\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
+base.1=F\:\\repo\\ludu--\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes2.dex
 path.0=classes.dex
 path.1=classes2.dex
 renamed.0=classes.dex

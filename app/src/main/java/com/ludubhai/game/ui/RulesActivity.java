@@ -13,6 +13,7 @@ public class RulesActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_rules);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         findViewById(R.id.btn_rules_back).setOnClickListener(v -> finish());
     }

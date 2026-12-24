@@ -23,7 +23,7 @@ public class SplashActivity extends AppCompatActivity {
             String versionName = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
             return "v" + versionName;
         } catch (Exception e) {
-            return "v1.1.7";
+            return "v1.0.9";
         }
     }
 
@@ -32,6 +32,7 @@ public class SplashActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         AdManager.getInstance().initialize(this);
         AdManager.getInstance().preloadRewardedAd(this, null);

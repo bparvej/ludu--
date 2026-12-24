@@ -38,6 +38,7 @@ public class PlayerSelectionActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player_selection);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         preferences = new GamePreferences(this);
         soundManager = SoundManager.getInstance(this);

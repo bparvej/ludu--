@@ -1,12 +1,12 @@
 <lint-module
     format="1"
-    dir="C:\Users\parvej\StudioProjects\ludu--\app"
+    dir="F:\repo\ludu--\app"
     name=":app"
     type="APP"
     maven="LuduBhai:app:unspecified"
     agpVersion="8.4.0"
     buildFolder="build"
-    bootClassPath="C:\Users\parvej\AppData\Local\Android\Sdk\platforms\android-36\android.jar;C:\Users\parvej\AppData\Local\Android\Sdk\build-tools\34.0.0\core-lambda-stubs.jar"
+    bootClassPath="C:\Users\bParvej\AppData\Local\Android\Sdk\platforms\android-36\android.jar;C:\Users\bParvej\AppData\Local\Android\Sdk\build-tools\34.0.0\core-lambda-stubs.jar"
     javaSourceLevel="17"
     compileTarget="android-36"
     neverShrinking="true">

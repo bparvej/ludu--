@@ -26,6 +26,6 @@
       applicationId="com.ludubhai.game"
       generatedSourceFolders="build\generated\ap_generated_sources\release\out"
       generatedResourceFolders="build\generated\res\resValues\release"
-      desugaredMethodsFiles="C:\Users\parvej\.gradle\caches\transforms-4\e55aab1e0d29a2eb98eb3859b046a97a\transformed\D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="C:\Users\bParvej\.gradle\caches\transforms-4\e55aab1e0d29a2eb98eb3859b046a97a\transformed\D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

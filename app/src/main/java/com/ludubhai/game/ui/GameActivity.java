@@ -2,6 +2,7 @@ package com.ludubhai.game.ui;
 
 import android.app.Dialog;
 import android.graphics.Color;
+import android.graphics.PointF;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -60,6 +61,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         preferences = new GamePreferences(this);
         soundManager = SoundManager.getInstance(this);
@@ -141,28 +143,30 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     }
 
     private void setupRollListeners() {
-        View.OnClickListener rollAction = v -> {
+        btnRollRed.setOnClickListener(createRollListener(PlayerColor.RED));
+        diceRed.setOnClickListener(createRollListener(PlayerColor.RED));
+
+        btnRollGreen.setOnClickListener(createRollListener(PlayerColor.GREEN));
+        diceGreen.setOnClickListener(createRollListener(PlayerColor.GREEN));
+
+        btnRollBlue.setOnClickListener(createRollListener(PlayerColor.BLUE));
+        diceBlue.setOnClickListener(createRollListener(PlayerColor.BLUE));
+
+        btnRollYellow.setOnClickListener(createRollListener(PlayerColor.YELLOW));
+        diceYellow.setOnClickListener(createRollListener(PlayerColor.YELLOW));
+    }
+
+    private View.OnClickListener createRollListener(PlayerColor color) {
+        return v -> {
             if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
                 Player current = engine.getCurrentPlayer();
-                if (current != null && current.isActive() && !current.isComputer()) {
+                if (current != null && current.isActive() && !current.isComputer() && current.getPlayerColor() == color) {
                     soundManager.playSound(SoundManager.Sound.DICE_ROLL);
                     vibrationManager.vibrateShort();
                     engine.rollDice();
                 }
             }
         };
-
-        btnRollRed.setOnClickListener(rollAction);
-        diceRed.setOnClickListener(rollAction);
-
-        btnRollGreen.setOnClickListener(rollAction);
-        diceGreen.setOnClickListener(rollAction);
-
-        btnRollBlue.setOnClickListener(rollAction);
-        diceBlue.setOnClickListener(rollAction);
-
-        btnRollYellow.setOnClickListener(rollAction);
-        diceYellow.setOnClickListener(rollAction);
     }
 
     private void setupUndoListeners() {
@@ -333,11 +337,12 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     }
 
     @Override
-    public void onTokenMoved(Player player, Token token, int fromStep, int toStep, boolean captured, boolean reachedHome) {
-        if (captured) {
-            soundManager.playSound(SoundManager.Sound.TOKEN_CAPTURE);
+    public void onTokenMoved(Player player, Token token, int fromStep, int toStep, Token capturedToken, boolean reachedHome) {
+        if (capturedToken != null) {
             vibrationManager.vibrateCapture();
             tvStatusMsg.setText(getString(R.string.status_captured));
+            PointF capturePos = gameBoardView.getMainPathCoord(player.getPlayerColor(), toStep);
+            gameBoardView.animateCapturedTokenReturn(capturedToken, capturePos, () -> soundManager.playSound(SoundManager.Sound.TOKEN_CAPTURE), null);
         } else if (reachedHome) {
             soundManager.playSound(SoundManager.Sound.HOME_ENTER);
             vibrationManager.vibrateMedium();
@@ -442,11 +447,12 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
         float alpha = isActiveTurn ? 1.0f : 0.35f;
         layout.setAlpha(alpha);
 
-        rollBtn.setEnabled(isActiveTurn && !isComputer);
-        undoBtn.setEnabled(isActiveTurn && !isComputer);
-        diceView.setEnabled(isActiveTurn && !isComputer);
+        boolean canRoll = isActiveTurn && !isComputer && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL;
+        rollBtn.setEnabled(canRoll);
+        diceView.setEnabled(canRoll);
+        undoBtn.setEnabled(isActiveTurn && !isComputer && engine.getCurrentState() != GameEngine.State.ANIMATING_MOVE);
 
-        diceView.setIdleActive(isActiveTurn && !isComputer && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL);
+        diceView.setIdleActive(canRoll);
     }
 
     private void showLeaveGameDialog() {

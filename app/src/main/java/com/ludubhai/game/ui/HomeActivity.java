@@ -26,6 +26,7 @@ public class HomeActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         preferences = new GamePreferences(this);
         soundManager = SoundManager.getInstance(this);

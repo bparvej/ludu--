@@ -60,6 +60,7 @@ public class SettingsActivity extends AppCompatActivity {
         LanguageHelper.applyLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        com.ludubhai.game.util.SafeAreaUtils.applySafeArea(this);
 
         preferences = new GamePreferences(this);
         soundManager = SoundManager.getInstance(this);
