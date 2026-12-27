@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.ludubhai.game"
-4    android:versionCode="7"
-5    android:versionName="1.1.7" >
+4    android:versionCode="9"
+5    android:versionName="1.0.9" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="24"
@@ -97,12 +97,12 @@
 56        android:theme="@style/Theme.LuduBhai" >
 56-->F:\repo\ludu--\app\src\main\AndroidManifest.xml:15:9-46
 57
-58        <!-- Sample AdMob App ID for development scope -->
+58        <!-- Production AdMob App ID -->
 59        <meta-data
 59-->F:\repo\ludu--\app\src\main\AndroidManifest.xml:18:9-20:70
 60            android:name="com.google.android.gms.ads.APPLICATION_ID"
 60-->F:\repo\ludu--\app\src\main\AndroidManifest.xml:19:13-69
-61            android:value="ca-app-pub-3940256099942544~3347511713" />
+61            android:value="ca-app-pub-3748900654716015~3347511713" />
 61-->F:\repo\ludu--\app\src\main\AndroidManifest.xml:20:13-67
 62
 63        <!-- Splash Screen Activity (Launcher) -->
