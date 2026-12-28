@@ -272,7 +272,13 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
                     fromStep,
                     toStep,
                     () -> soundManager.playSound(SoundManager.Sound.TOKEN_MOVE),
-                    () -> engine.selectTokenToMove(token)
+                    () -> {
+                        engine.selectTokenToMove(token);
+                        if (engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
+                            updateTurnUI(engine.getCurrentPlayer());
+                            triggerComputerTurnIfNeeded();
+                        }
+                    }
                 );
             }
         }
@@ -290,15 +296,16 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
                 // AUTO-SHIFT TURN WHEN NO MOVES LEFT
                 tvStatusMsg.setText(getString(R.string.status_no_valid_moves));
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
+                    if (engine != null) {
                         if (extraTurn) {
                             engine.setCurrentState(GameEngine.State.WAIT_DICE_ROLL);
                             updateTurnUI(engine.getCurrentPlayer());
+                            triggerComputerTurnIfNeeded();
                         } else {
                             engine.advanceTurn();
                         }
                     }
-                }, 800);
+                }, 450);
             } else if (player.isComputer()) {
                 // COMPUTER AI TOKEN SELECTION
                 tvStatusMsg.setText(getString(R.string.status_select_token));
@@ -308,7 +315,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
                         if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
                             onTokenClick(chosen);
                         }
-                    }, 500);
+                    }, 300);
                 }
             } else if (movables.size() == 1) {
                 // AUTO-MOVE SINGLE VALID TOKEN FOR HUMAN
@@ -318,7 +325,7 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
                     if (engine != null && engine.getCurrentState() == GameEngine.State.WAIT_TOKEN_SELECT) {
                         onTokenClick(singleToken);
                     }
-                }, 350);
+                }, 250);
             } else {
                 if (extraTurn) {
                     tvStatusMsg.setText(getString(R.string.status_rolled_six));
@@ -347,6 +354,9 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
             soundManager.playSound(SoundManager.Sound.HOME_ENTER);
             vibrationManager.vibrateMedium();
             tvStatusMsg.setText(getString(R.string.status_reached_home));
+            PointF homeGoal = gameBoardView.getHomeGoalCoord(player.getPlayerColor());
+            gameBoardView.triggerHomeFlare(homeGoal, Color.parseColor(player.getPlayerColor().getColorHex()));
+            gameBoardView.triggerHomeEmoji(homeGoal);
         }
 
         gameBoardView.invalidate();
@@ -357,15 +367,24 @@ public class GameActivity extends AppCompatActivity implements GameEngine.GameEn
     public void onTurnChanged(Player player) {
         updateTurnUI(player);
         gameBoardView.invalidate();
+        triggerComputerTurnIfNeeded();
+    }
 
-        if (player != null && player.isActive() && player.isComputer() && !player.isFinished() && engine.getCurrentState() != GameEngine.State.GAME_OVER) {
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if (engine != null && engine.getCurrentPlayer() == player && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
-                    soundManager.playSound(SoundManager.Sound.DICE_ROLL);
-                    vibrationManager.vibrateShort();
-                    engine.rollDice();
-                }
-            }, 650);
+    private void triggerComputerTurnIfNeeded() {
+        if (engine == null || engine.getCurrentState() == GameEngine.State.GAME_OVER) return;
+
+        Player current = engine.getCurrentPlayer();
+        if (current != null && current.isActive() && current.isComputer() && !current.isFinished()) {
+            if (engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
+                updateTurnUI(current);
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (engine != null && engine.getCurrentPlayer() == current && engine.getCurrentState() == GameEngine.State.WAIT_DICE_ROLL) {
+                        soundManager.playSound(SoundManager.Sound.DICE_ROLL);
+                        vibrationManager.vibrateShort();
+                        engine.rollDice();
+                    }
+                }, 400);
+            }
         }
     }
 

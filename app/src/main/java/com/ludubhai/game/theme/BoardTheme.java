@@ -5,21 +5,21 @@ import android.graphics.Color;
 public enum BoardTheme {
     CLASSIC(
         "CLASSIC",
-        "Classic",
-        Color.parseColor("#FAF8FF"), // boardBg
-        Color.parseColor("#FFFFFF"), // cellBg
-        Color.parseColor("#E0E0E0"), // gridLine
-        Color.parseColor("#3D355C"), // border
-        Color.parseColor("#FFB300"), // star
-        Color.parseColor("#FFD700"), // crown
-        Color.parseColor("#FF5252"), // red
-        Color.parseColor("#4CAF50"), // green
-        Color.parseColor("#FFEB3B"), // yellow
-        Color.parseColor("#2196F3"), // blue
-        Color.parseColor("#FFCDD2"), // redPath
-        Color.parseColor("#C8E6C9"), // greenPath
-        Color.parseColor("#FFF9C4"), // yellowPath
-        Color.parseColor("#BBDEFB"), // bluePath
+        "Classic (Default)",
+        Color.parseColor("#35215F"), // boardBg
+        Color.parseColor("#FBFAFF"), // cellBg
+        Color.parseColor("#D9D4EC"), // gridLine
+        Color.parseColor("#FFBE1A"), // border
+        Color.parseColor("#FFBE1A"), // star
+        Color.parseColor("#FFBE1A"), // crown
+        Color.parseColor("#E5343F"), // red
+        Color.parseColor("#22A84F"), // green
+        Color.parseColor("#FFBE1A"), // yellow
+        Color.parseColor("#1E7FE0"), // blue
+        Color.parseColor("#E5343F"), // redPath
+        Color.parseColor("#22A84F"), // greenPath
+        Color.parseColor("#FFBE1A"), // yellowPath
+        Color.parseColor("#1E7FE0"), // bluePath
         false
     ),
     CLASSIC_DELUXE(

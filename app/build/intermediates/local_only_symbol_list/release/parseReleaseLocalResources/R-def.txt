@@ -48,8 +48,13 @@ drawable ic_bot
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable ic_pass_play
+drawable ic_play_arrow
 drawable ic_rules
 drawable ic_settings
+drawable ic_token_blue
+drawable ic_token_green
+drawable ic_token_red
+drawable ic_token_yellow
 drawable ic_undo
 id ad_container
 id ad_game_container

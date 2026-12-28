@@ -14,10 +14,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LuduBhai">
 
-        <!-- Production AdMob App ID -->
+        <!-- AdMob App ID dynamically synced from build configuration -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3748900654716015~3347511713" />
+            android:value="${admobAppId}" />
 
         <!-- Splash Screen Activity (Launcher) -->
         <activity

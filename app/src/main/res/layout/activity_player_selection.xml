@@ -220,6 +220,10 @@
             android:textSize="18sp"
             android:textStyle="bold"
             app:cornerRadius="28dp"
+            app:icon="@drawable/ic_play_arrow"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconTint="@color/text_primary"
             app:layout_constraintTop_toBottomOf="@+id/ll_player_inputs" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

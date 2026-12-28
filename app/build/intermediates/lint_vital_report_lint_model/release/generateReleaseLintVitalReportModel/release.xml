@@ -20,6 +20,11 @@
   </testSourceProviders>
   <testFixturesSourceProviders>
   </testFixturesSourceProviders>
+  <manifestPlaceholders>
+    <placeholder
+        name="admobAppId"
+        value="ca-app-pub-3748900654716015~3885810930" />
+  </manifestPlaceholders>
   <artifact
       classOutputs="build\intermediates\javac\release\compileReleaseJavaWithJavac\classes;build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release\processReleaseResources\R.jar"
       type="MAIN"

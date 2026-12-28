@@ -23,8 +23,9 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 public class AdManager {
     private static final String TAG = "AdManager";
 
-    // Centralized Ad Unit Configuration (Production IDs)
-    public static final String ADMOB_APP_ID = "ca-app-pub-3748900654716015~3347511713";
+    // Centralized Ad Unit Configuration (Active: Production Ad Unit IDs)
+    @SuppressWarnings("unused")
+    public static final String ADMOB_APP_ID = "ca-app-pub-3748900654716015~3885810930";
     public static final String BANNER_AD_UNIT_ID = "ca-app-pub-3748900654716015/9225767528";
     public static final String INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3748900654716015/2228105173";
     public static final String REWARDED_AD_UNIT_ID = "ca-app-pub-3748900654716015/7222420713";

@@ -218,13 +218,11 @@ public class GameEngine {
             if (listener != null) {
                 listener.onNoValidMoves(current, diceVal);
             }
-            if (diceVal != 6) {
-                diceManager.resetConsecutiveSixes();
-                advanceTurn();
-            } else {
-                // Rolled a 6, gets another roll even with no valid moves
+            if (diceVal == 6) {
                 currentState = State.WAIT_DICE_ROLL;
-                triggerComputerIfNecessary();
+            } else {
+                diceManager.resetConsecutiveSixes();
+                // Turn advancement is handled by GameActivity after dice roll animation and "No Valid Moves" banner display
             }
         } else {
             currentState = State.WAIT_TOKEN_SELECT;

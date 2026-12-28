@@ -16,6 +16,10 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_pass_play.xml"
     },
     {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_token_yellow.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_token_yellow.xml"
+    },
+    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_settings.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_settings.xml"
     },
@@ -36,12 +40,12 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_bot.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-debug-40:/raw_dice_roll.ogg.flat",
-        "source": "com.ludubhai.game.app-main-42:/raw/dice_roll.ogg"
-    },
-    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\raw_home_enter.wav.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\raw\\home_enter.wav"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_token_green.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_token_green.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\layout_activity_about.xml.flat",
@@ -54,6 +58,10 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\layout_activity_settings.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "com.ludubhai.game.app-debug-40:/layout_activity_player_selection.xml.flat",
+        "source": "com.ludubhai.game.app-main-42:/layout/activity_player_selection.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\layout_activity_rules.xml.flat",
@@ -96,6 +104,10 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\layout\\dialog_undo_ad.xml"
     },
     {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_token_red.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_token_red.xml"
+    },
+    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\layout_dialog_pause.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\layout\\dialog_pause.xml"
     },
@@ -104,12 +116,20 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\gem_yellow.png"
     },
     {
+        "merged": "com.ludubhai.game.app-debug-40:/drawable_ic_play_arrow.xml.flat",
+        "source": "com.ludubhai.game.app-main-42:/drawable/ic_play_arrow.xml"
+    },
+    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_launcher_foreground.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\drawable_ic_token_blue.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-42:\\drawable\\ic_token_blue.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-debug-40:\\layout_dialog_game_result.xml.flat",

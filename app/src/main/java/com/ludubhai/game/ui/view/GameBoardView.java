@@ -8,6 +8,8 @@ import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -268,6 +270,35 @@ public class GameBoardView extends View {
         }
     }
 
+    public void triggerCaptureEmoji(PointF pos) {
+        if (preferences.isParticleEffectsEnabled()) {
+            String[] sadEmojis = {"😭", "😢", "😭"};
+            String chosenEmoji = sadEmojis[new java.util.Random().nextInt(sadEmojis.length)];
+            effectsManager.addEmojiBurst(pos, chosenEmoji, cellSize);
+            invalidate();
+        }
+    }
+
+    public void triggerHomeEmoji(PointF pos) {
+        if (preferences.isParticleEffectsEnabled()) {
+            String[] happyEmojis = {"🥳", "🎉", "😄", "😁"};
+            String chosenEmoji = happyEmojis[new java.util.Random().nextInt(happyEmojis.length)];
+            effectsManager.addEmojiBurst(pos, chosenEmoji, cellSize);
+            invalidate();
+        }
+    }
+
+    public PointF getHomeGoalCoord(PlayerColor color) {
+        if (color == null) return new PointF(boardSize / 2f, boardSize / 2f);
+        switch (color) {
+            case RED: return getCellCenter(6.8f, 7.5f);
+            case GREEN: return getCellCenter(7.5f, 6.8f);
+            case YELLOW: return getCellCenter(8.2f, 7.5f);
+            case BLUE: return getCellCenter(7.5f, 8.2f);
+            default: return getCellCenter(7.5f, 7.5f);
+        }
+    }
+
     private void drawHomeBases(Canvas canvas, BoardTheme theme) {
         drawHomeQuadrant(canvas, 0, 0, PlayerColor.RED, theme.getRedColor(), theme);
         drawHomeQuadrant(canvas, 9, 0, PlayerColor.GREEN, theme.getGreenColor(), theme);
@@ -281,35 +312,68 @@ public class GameBoardView extends View {
         float right = left + 6 * cellSize;
         float bottom = top + 6 * cellSize;
 
+        RectF outerRect = new RectF(left + 2f, top + 2f, right - 2f, bottom - 2f);
         cellBgPaint.setColor(mainColor);
-        canvas.drawRect(left, top, right, bottom, cellBgPaint);
+        canvas.drawRoundRect(outerRect, 24f, 24f, cellBgPaint);
+
+        Paint strokeP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        strokeP.setStyle(Paint.Style.STROKE);
+        strokeP.setStrokeWidth(4f);
+        switch (color) {
+            case RED: strokeP.setColor(Color.parseColor("#9E1425")); break;
+            case GREEN: strokeP.setColor(Color.parseColor("#0E6B31")); break;
+            case YELLOW: strokeP.setColor(Color.parseColor("#B57A00")); break;
+            case BLUE: strokeP.setColor(Color.parseColor("#0E4C96")); break;
+        }
+        canvas.drawRoundRect(outerRect, 24f, 24f, strokeP);
 
         float innerLeft = left + cellSize;
         float innerTop = top + cellSize;
         float innerRight = right - cellSize;
         float innerBottom = bottom - cellSize;
 
+        RectF innerRect = new RectF(innerLeft, innerTop, innerRight, innerBottom);
         cellBgPaint.setColor(theme.getCellBgColor());
-        canvas.drawRect(innerLeft, innerTop, innerRight, innerBottom, cellBgPaint);
+        canvas.drawRoundRect(innerRect, 32f, 32f, cellBgPaint);
 
-        cellBgPaint.setColor(adjustAlpha(mainColor, 0.25f));
         PointF[] slots = homeBaseSlots.get(color);
         if (slots != null) {
+            Paint slotBg = new Paint(Paint.ANTI_ALIAS_FLAG);
+            slotBg.setColor(mainColor);
+            slotBg.setAlpha(45);
+
+            Paint slotStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+            slotStroke.setStyle(Paint.Style.STROKE);
+            slotStroke.setStrokeWidth(3.5f);
+            slotStroke.setColor(mainColor);
+            slotStroke.setAlpha(140);
+
             for (PointF slot : slots) {
-                canvas.drawCircle(slot.x, slot.y, cellSize * 0.7f, cellBgPaint);
+                canvas.drawCircle(slot.x, slot.y, cellSize * 0.72f, slotBg);
+                canvas.drawCircle(slot.x, slot.y, cellSize * 0.72f, slotStroke);
             }
         }
-
-        gridLinePaint.setColor(theme.getGridLineColor());
-        canvas.drawRect(left, top, right, bottom, gridLinePaint);
     }
 
     private void drawPathCells(Canvas canvas, BoardTheme theme) {
         gridLinePaint.setColor(theme.getGridLineColor());
+        gridLinePaint.setStrokeWidth(2f);
 
-        for (int i = 0; i <= 15; i++) {
-            canvas.drawLine(i * cellSize, 0, i * cellSize, boardSize, gridLinePaint);
-            canvas.drawLine(0, i * cellSize, boardSize, i * cellSize, gridLinePaint);
+        for (int row = 0; row < 15; row++) {
+            for (int col = 0; col < 15; col++) {
+                if ((row < 6 && col < 6) || (row < 6 && col > 8) || (row > 8 && col < 6) || (row > 8 && col > 8) || (row >= 6 && row <= 8 && col >= 6 && col <= 8)) {
+                    continue;
+                }
+                float left = col * cellSize + 1f;
+                float top = row * cellSize + 1f;
+                float right = left + cellSize - 2f;
+                float bottom = top + cellSize - 2f;
+                RectF cellRect = new RectF(left, top, right, bottom);
+
+                cellBgPaint.setColor(theme.getCellBgColor());
+                canvas.drawRoundRect(cellRect, 8f, 8f, cellBgPaint);
+                canvas.drawRoundRect(cellRect, 8f, 8f, gridLinePaint);
+            }
         }
 
         colorPathCells(canvas, homeStretchCoords.get(PlayerColor.RED), theme.getRedPathColor(), theme);
@@ -327,18 +391,24 @@ public class GameBoardView extends View {
         if (points == null) return;
         cellBgPaint.setColor(color);
         for (PointF p : points) {
-            float left = p.x - cellSize / 2f;
-            float top = p.y - cellSize / 2f;
-            canvas.drawRect(left, top, left + cellSize, top + cellSize, cellBgPaint);
-            canvas.drawRect(left, top, left + cellSize, top + cellSize, gridLinePaint);
+            float left = p.x - cellSize / 2f + 1f;
+            float top = p.y - cellSize / 2f + 1f;
+            float right = left + cellSize - 2f;
+            float bottom = top + cellSize - 2f;
+            RectF cellRect = new RectF(left, top, right, bottom);
+            canvas.drawRoundRect(cellRect, 8f, 8f, cellBgPaint);
+            canvas.drawRoundRect(cellRect, 8f, 8f, gridLinePaint);
         }
     }
 
     private void colorCell(Canvas canvas, int gridX, int gridY, int color, BoardTheme theme) {
-        float left = gridX * cellSize;
-        float top = gridY * cellSize;
+        float left = gridX * cellSize + 1f;
+        float top = gridY * cellSize + 1f;
+        float right = left + cellSize - 2f;
+        float bottom = top + cellSize - 2f;
+        RectF cellRect = new RectF(left, top, right, bottom);
         cellBgPaint.setColor(color);
-        canvas.drawRect(left, top, left + cellSize, top + cellSize, cellBgPaint);
+        canvas.drawRoundRect(cellRect, 8f, 8f, cellBgPaint);
         canvas.drawRect(left, top, left + cellSize, top + cellSize, gridLinePaint);
     }
 
@@ -593,6 +663,7 @@ public class GameBoardView extends View {
 
         if (audio != null) audio.run();
         triggerCaptureBurst(startPos);
+        triggerCaptureEmoji(startPos);
 
         ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
         animator.setDuration(500);
@@ -739,34 +810,60 @@ public class GameBoardView extends View {
         canvas.drawPath(gemPath, tokenStrokePaint);
     }
 
-    private void drawGlossyPawnToken(Canvas canvas, PlayerColor color, float cx, float cy, float r) {
-        tokenPaint.setShader(new LinearGradient(
-            cx - r, cy - r, cx + r, cy + r,
-            Color.parseColor(color.getLightHex()), Color.parseColor(color.getDarkHex()),
+    private void draw3DPawnToken(Canvas canvas, PlayerColor color, float cx, float cy, float r) {
+        float scale = r / 45f;
+
+        Paint shadowP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shadowP.setColor(Color.parseColor("#47000000"));
+        canvas.drawOval(cx - 33f * scale, cy + 15f * scale, cx + 33f * scale, cy + 39f * scale, shadowP);
+
+        int lightColor = Color.parseColor(color.getLightHex());
+        int mainColor = Color.parseColor(color.getColorHex());
+        int darkColor = Color.parseColor(color.getDarkHex());
+
+        RadialGradient grad = new RadialGradient(
+            cx - 15f * scale, cy - 25f * scale, r * 1.5f,
+            new int[]{Color.WHITE, lightColor, mainColor, darkColor},
+            new float[]{0.0f, 0.25f, 0.70f, 1.0f},
             Shader.TileMode.CLAMP
-        ));
-        canvas.drawCircle(cx, cy, r, tokenPaint);
-        tokenPaint.setShader(null);
+        );
 
-        tokenStrokePaint.setColor(Color.WHITE);
-        tokenStrokePaint.setStrokeWidth(3f);
-        canvas.drawCircle(cx, cy, r, tokenStrokePaint);
+        Paint bodyPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bodyPaint.setShader(grad);
 
-        cellBgPaint.setColor(Color.parseColor("#80FFFFFF"));
-        canvas.drawCircle(cx - r * 0.3f, cy - r * 0.3f, r * 0.35f, cellBgPaint);
+        Paint strokeP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        strokeP.setStyle(Paint.Style.STROKE);
+        strokeP.setColor(Color.WHITE);
+        strokeP.setStrokeWidth(4f * scale);
+
+        Path bodyPath = new Path();
+        bodyPath.moveTo(cx - 30f * scale, cy + 22f * scale);
+        bodyPath.cubicTo(cx - 30f * scale, cy + 8f * scale, cx - 15f * scale, cy + 6f * scale, cx - 10f * scale, cy - 10f * scale);
+        bodyPath.lineTo(cx + 10f * scale, cy - 10f * scale);
+        bodyPath.cubicTo(cx + 15f * scale, cy + 6f * scale, cx + 30f * scale, cy + 8f * scale, cx + 30f * scale, cy + 22f * scale);
+        bodyPath.cubicTo(cx + 30f * scale, cy + 37f * scale, cx - 30f * scale, cy + 37f * scale, cx - 30f * scale, cy + 22f * scale);
+        bodyPath.close();
+
+        canvas.drawPath(bodyPath, bodyPaint);
+        canvas.drawPath(bodyPath, strokeP);
+
+        float headR = 21f * scale;
+        float headCy = cy - 20f * scale;
+        canvas.drawCircle(cx, headCy, headR, bodyPaint);
+        canvas.drawCircle(cx, headCy, headR, strokeP);
+
+        Paint shineP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shineP.setColor(Color.WHITE);
+        shineP.setAlpha(215);
+        canvas.drawOval(cx - 13f * scale, headCy - 12f * scale, cx - 1f * scale, headCy - 4f * scale, shineP);
+    }
+
+    private void drawGlossyPawnToken(Canvas canvas, PlayerColor color, float cx, float cy, float r) {
+        draw3DPawnToken(canvas, color, cx, cy, r);
     }
 
     private void drawCandyRoundToken(Canvas canvas, PlayerColor color, float cx, float cy, float r) {
-        tokenPaint.setShader(new LinearGradient(
-            cx, cy - r, cx, cy + r,
-            Color.parseColor(color.getLightHex()), Color.parseColor(color.getColorHex()),
-            Shader.TileMode.CLAMP
-        ));
-        canvas.drawCircle(cx, cy, r, tokenPaint);
-        tokenPaint.setShader(null);
-
-        cellBgPaint.setColor(Color.parseColor("#80FFFFFF"));
-        canvas.drawCircle(cx, cy - r * 0.2f, r * 0.5f, cellBgPaint);
+        draw3DPawnToken(canvas, color, cx, cy, r);
     }
 
     private void drawNeonGlowToken(Canvas canvas, PlayerColor color, float cx, float cy, float r) {

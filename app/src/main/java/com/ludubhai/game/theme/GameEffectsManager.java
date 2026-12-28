@@ -26,9 +26,19 @@ public class GameEffectsManager {
         EffectType type;
     }
 
+    private static class EmojiParticle {
+        float x, y, vy;
+        float alpha = 255f;
+        float scale = 0.4f;
+        float baseSize;
+        String emoji;
+    }
+
     private final List<Particle> particles = new ArrayList<>();
+    private final List<EmojiParticle> emojiParticles = new ArrayList<>();
     private final Random random = new Random();
     private final Paint particlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint emojiPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public void addStepTrail(PointF pos, int color) {
         for (int i = 0; i < 4; i++) {
@@ -114,52 +124,89 @@ public class GameEffectsManager {
         }
     }
 
+    public void addEmojiBurst(PointF pos, String emoji, float cellSize) {
+        EmojiParticle ep = new EmojiParticle();
+        ep.x = pos.x;
+        ep.y = pos.y;
+        ep.vy = -3.2f;
+        ep.baseSize = Math.max(48f, cellSize * 1.1f);
+        ep.emoji = emoji;
+        emojiParticles.add(ep);
+    }
+
     public void drawEffects(Canvas canvas) {
-        if (particles.isEmpty()) return;
+        if (!particles.isEmpty()) {
+            Iterator<Particle> iterator = particles.iterator();
+            while (iterator.hasNext()) {
+                Particle p = iterator.next();
+                p.x += p.vx;
+                p.y += p.vy;
 
-        Iterator<Particle> iterator = particles.iterator();
-        while (iterator.hasNext()) {
-            Particle p = iterator.next();
-            p.x += p.vx;
-            p.y += p.vy;
+                if (p.type == EffectType.CONFETTI) {
+                    p.vy += 0.45f; // Gravity
+                    p.rotation += p.vr;
+                    p.alpha -= 3f;
+                } else if (p.type == EffectType.CAPTURE_BURST) {
+                    p.vx *= 0.92f;
+                    p.vy *= 0.92f;
+                    p.alpha -= 10f;
+                } else {
+                    p.alpha -= 12f;
+                }
 
-            if (p.type == EffectType.CONFETTI) {
-                p.vy += 0.45f; // Gravity
-                p.rotation += p.vr;
-                p.alpha -= 3f;
-            } else if (p.type == EffectType.CAPTURE_BURST) {
-                p.vx *= 0.92f;
-                p.vy *= 0.92f;
-                p.alpha -= 10f;
-            } else {
-                p.alpha -= 12f;
+                if (p.alpha <= 0) {
+                    iterator.remove();
+                    continue;
+                }
+
+                particlePaint.setColor(p.color);
+                particlePaint.setAlpha((int) Math.max(0, p.alpha));
+
+                if (p.type == EffectType.CONFETTI) {
+                    canvas.save();
+                    canvas.translate(p.x, p.y);
+                    canvas.rotate(p.rotation);
+                    canvas.drawRect(-p.size / 2f, -p.size / 2f, p.size / 2f, p.size / 2f, particlePaint);
+                    canvas.restore();
+                } else {
+                    canvas.drawCircle(p.x, p.y, p.size / 2f, particlePaint);
+                }
             }
+        }
 
-            if (p.alpha <= 0) {
-                iterator.remove();
-                continue;
-            }
+        if (!emojiParticles.isEmpty()) {
+            Iterator<EmojiParticle> emojiIterator = emojiParticles.iterator();
+            while (emojiIterator.hasNext()) {
+                EmojiParticle ep = emojiIterator.next();
+                ep.y += ep.vy;
+                ep.vy *= 0.94f;
 
-            particlePaint.setColor(p.color);
-            particlePaint.setAlpha((int) Math.max(0, p.alpha));
+                if (ep.scale < 1.4f) {
+                    ep.scale += 0.08f;
+                } else {
+                    ep.alpha -= 5.5f;
+                }
 
-            if (p.type == EffectType.CONFETTI) {
-                canvas.save();
-                canvas.translate(p.x, p.y);
-                canvas.rotate(p.rotation);
-                canvas.drawRect(-p.size / 2f, -p.size / 2f, p.size / 2f, p.size / 2f, particlePaint);
-                canvas.restore();
-            } else {
-                canvas.drawCircle(p.x, p.y, p.size / 2f, particlePaint);
+                if (ep.alpha <= 0) {
+                    emojiIterator.remove();
+                    continue;
+                }
+
+                emojiPaint.setTextSize(ep.baseSize * ep.scale);
+                emojiPaint.setTextAlign(Paint.Align.CENTER);
+                emojiPaint.setAlpha((int) Math.max(0, ep.alpha));
+
+                canvas.drawText(ep.emoji, ep.x, ep.y, emojiPaint);
             }
         }
     }
 
     public boolean hasActiveEffects() {
-        return !particles.isEmpty();
+        return !particles.isEmpty() || !emojiParticles.isEmpty();
     }
 
     public void clear() {
         particles.clear();
+        emojiParticles.clear();
     }
 }
