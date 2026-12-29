@@ -75,15 +75,16 @@
                     android:id="@+id/spinner_board_theme"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:paddingHorizontal="12dp" />
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner_box"
+                    android:popupBackground="@drawable/bg_spinner_popup"
+                    android:popupTheme="@style/Theme.LuduBhai.SpinnerPopup" />
 
                 <!-- Token Collection -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/setting_token_theme"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
@@ -93,15 +94,16 @@
                     android:id="@+id/spinner_token_theme"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:paddingHorizontal="12dp" />
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner_box"
+                    android:popupBackground="@drawable/bg_spinner_popup"
+                    android:popupTheme="@style/Theme.LuduBhai.SpinnerPopup" />
 
                 <!-- Dice Collection -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/setting_dice_theme"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
@@ -111,9 +113,10 @@
                     android:id="@+id/spinner_dice_theme"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:paddingHorizontal="12dp" />
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner_box"
+                    android:popupBackground="@drawable/bg_spinner_popup"
+                    android:popupTheme="@style/Theme.LuduBhai.SpinnerPopup" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

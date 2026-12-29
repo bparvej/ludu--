@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_copyright">© ২০২৬ ডেভেলপ করেছেন bparvej | সর্বস্বত্ব সংরক্ষিত</string>
-    <string name="about_description">লুডু ভাই হলো বাংলাদেশ ও ভারতের খেলোয়াড়দের জন্য তৈরি একটি আকর্ষণীয় ও সহজ ঐতিহ্যবাহী লুডু গেম। বন্ধুদের সাথে অফলাইনে খেলুন অথবা এআই কম্পিউটারের সাথে চ্যালেঞ্জ নিন!</string>
+    <string name="about_dedication_text">লুডু ভাই গেমটি জুরাইন এলাকার সবুজ (মেথলি) নামের ছেলেটিকে উৎসর্গ করা হয়েছে। লাল মিয়া এবং নয়া মিয়া নামের দুই ভাই যারা জুরাইন নোয়াখালী পট্টি মহল্লার পুরাতন বাসিন্দা ছিলেন। গেমটির ডেভেলপার তাদের বাড়ীর সামনে বাল্যকাল কাটিয়েছিলেন তাই লুডু ভাই বলতে এই দুই ভাইকে বুঝানো হয়েছে। নয়া মিয়া / লাল মিয়াদের বাড়ী কোন এক সময় এলাকার জৌলুসপূর্ণ গলি হিসেবে পরিচিত ছিল যা কালের বিবর্তনে অনেকটাই হারিয়ে গিয়েছে।</string>
+    <string name="about_dedication_title">❤️ স্মৃতি ও উৎসর্গ</string>
     <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
-    <string name="about_version">ভার্সন ১.০.৪</string>
+    <string name="about_version_label">ভার্সন %1$s</string>
     <string name="app_name">Ludu ভাই</string>
     <string name="btn_cancel">বাতিল</string>
     <string name="btn_confirm">হ্যাঁ, রিসেট করুন</string>

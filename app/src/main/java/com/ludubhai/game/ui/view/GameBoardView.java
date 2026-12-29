@@ -736,6 +736,17 @@ public class GameBoardView extends View {
         TokenTheme tokenTheme = GameThemeManager.getInstance(getContext()).getActiveTokenTheme();
 
         if (token.isSelectable()) {
+            int tokenHexColor = Color.parseColor(color.getColorHex());
+            int lightHexColor = Color.parseColor(color.getLightHex());
+
+            highlightPaint.setStrokeWidth(10f);
+            highlightPaint.setColor(lightHexColor);
+            highlightPaint.setAlpha(150);
+            canvas.drawCircle(cx, cy, r * pulseRadiusScale * 1.25f, highlightPaint);
+
+            highlightPaint.setStrokeWidth(6f);
+            highlightPaint.setColor(tokenHexColor);
+            highlightPaint.setAlpha(255);
             canvas.drawCircle(cx, cy, r * pulseRadiusScale * 1.15f, highlightPaint);
         }
 

@@ -23,7 +23,7 @@ public class SplashActivity extends AppCompatActivity {
             String versionName = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
             return "v" + versionName;
         } catch (Exception e) {
-            return "v1.1.0";
+            return "v1.1.2";
         }
     }
 

@@ -20,12 +20,16 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\dialog_game_result.xml"
     },
     {
-        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_rules.xml.flat",
-        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_rules.xml"
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_arrow_drop_down.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_arrow_drop_down.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_blue.png.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_blue.png"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_rules.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_rules.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_launcher_background.xml.flat",
@@ -34,6 +38,10 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_home.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_spinner_dropdown_item.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\spinner_dropdown_item.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_game.xml.flat",
@@ -52,6 +60,10 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_token_red.xml"
     },
     {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_play_arrow.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_play_arrow.xml"
+    },
+    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_green.png.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\gem_green.png"
     },
@@ -62,6 +74,10 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_dice_frame.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_dice_frame.xml"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_spinner_item.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\spinner_item.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_token_yellow.xml.flat",
@@ -78,10 +94,6 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_splash_gradient.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_splash_gradient.xml"
-    },
-    {
-        "merged": "com.ludubhai.game.app-release-40:/layout_activity_player_selection.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/layout/activity_player_selection.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_ic_pass_play.xml.flat",
@@ -112,10 +124,6 @@
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\ic_settings.xml"
     },
     {
-        "merged": "com.ludubhai.game.app-release-40:/drawable_ic_play_arrow.xml.flat",
-        "source": "com.ludubhai.game.app-main-41:/drawable/ic_play_arrow.xml"
-    },
-    {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_button_orange.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_button_orange.xml"
     },
@@ -130,6 +138,10 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_activity_player_selection.xml.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\layout\\activity_player_selection.xml"
+    },
+    {
+        "merged": "com.ludubhai.game.app-release-40:/layout_activity_about.xml.flat",
+        "source": "com.ludubhai.game.app-main-41:/layout/activity_about.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_gem_red.png.flat",
@@ -162,6 +174,14 @@
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\raw_token_move.wav.flat",
         "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\raw\\token_move.wav"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_spinner_box.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_spinner_box.xml"
+    },
+    {
+        "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\drawable_bg_spinner_popup.xml.flat",
+        "source": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-main-41:\\drawable\\bg_spinner_popup.xml"
     },
     {
         "merged": "C:\\Users\\bParvej\\.gradle\\daemon\\8.7\\com.ludubhai.game.app-release-40:\\layout_dialog_undo_ad.xml.flat",

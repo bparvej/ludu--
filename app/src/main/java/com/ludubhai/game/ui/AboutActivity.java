@@ -23,7 +23,7 @@ public class AboutActivity extends AppCompatActivity {
 
         TextView tvAboutVersion = findViewById(R.id.tv_about_version);
         if (tvAboutVersion != null) {
-            tvAboutVersion.setText(getString(R.string.about_version) + " (" + SplashActivity.getAppVersion(this) + ")");
+            tvAboutVersion.setText(getString(R.string.about_version_label, SplashActivity.getAppVersion(this)));
         }
 
         TextView tvFooter = findViewById(R.id.tv_footer_credits);

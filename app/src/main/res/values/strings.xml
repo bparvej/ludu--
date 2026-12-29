@@ -104,8 +104,9 @@
     <string name="btn_confirm">Reset</string>
 
     <!-- About Screen -->
-    <string name="about_version">Version 1.0.4</string>
-    <string name="about_description">Ludu ভাই is a traditional South Asian Ludo game designed for players in Bangladesh and India. Enjoy offline pass-and-play with friends or challenge smart AI bots!</string>
+    <string name="about_version_label">Version %1$s</string>
+    <string name="about_dedication_title">❤️ Memory &amp; Dedication</string>
+    <string name="about_dedication_text">লুডু ভাই গেমটি জুরাইন এলাকার সবুজ (মেথলি) নামের ছেলেটিকে উৎসর্গ করা হয়েছে। লাল মিয়া এবং নয়া মিয়া নামের দুই ভাই যারা জুরাইন নোয়াখালী পট্টি মহল্লার পুরাতন বাসিন্দা ছিলেন। গেমটির ডেভেলপার তাদের বাড়ীর সামনে বাল্যকাল কাটিয়েছিলেন তাই লুডু ভাই বলতে এই দুই ভাইকে বুঝানো হয়েছে। নয়া মিয়া / লাল মিয়াদের বাড়ী কোন এক সময় এলাকার জৌলুসপূর্ণ গলি হিসেবে পরিচিত ছিল যা কালের বিবর্তনে অনেকটাই হারিয়ে গিয়েছে।</string>
     <string name="about_tagline">"লুডু খেলি, খুশি থাকি"</string>
     <string name="about_copyright">© 2026 Developed by bparvej | All Rights Reserved</string>
 </resources>

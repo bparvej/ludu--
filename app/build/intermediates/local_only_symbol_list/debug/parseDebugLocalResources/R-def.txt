@@ -38,12 +38,15 @@ drawable bg_button_green
 drawable bg_button_orange
 drawable bg_card_rounded
 drawable bg_dice_frame
+drawable bg_spinner_box
+drawable bg_spinner_popup
 drawable bg_splash_gradient
 drawable gem_blue
 drawable gem_green
 drawable gem_red
 drawable gem_yellow
 drawable ic_about
+drawable ic_arrow_drop_down
 drawable ic_bot
 drawable ic_launcher_background
 drawable ic_launcher_foreground
@@ -140,6 +143,7 @@ id tv_about_header
 id tv_about_version
 id tv_app_title
 id tv_buzzword
+id tv_dedication_title
 id tv_footer_credits
 id tv_header_count
 id tv_header_difficulty
@@ -168,6 +172,8 @@ layout activity_splash
 layout dialog_game_result
 layout dialog_pause
 layout dialog_undo_ad
+layout spinner_dropdown_item
+layout spinner_item
 mipmap ic_launcher
 mipmap ic_launcher_round
 raw button_click
@@ -177,9 +183,10 @@ raw token_capture
 raw token_move
 raw win_game
 string about_copyright
-string about_description
+string about_dedication_text
+string about_dedication_title
 string about_tagline
-string about_version
+string about_version_label
 string app_name
 string btn_cancel
 string btn_confirm
@@ -264,3 +271,4 @@ string title_victory
 string winner_announcement
 style Theme.LuduBhai
 style Theme.LuduBhai.NoActionBar
+style Theme.LuduBhai.SpinnerPopup

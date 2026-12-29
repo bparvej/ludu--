@@ -103,19 +103,22 @@ public class SettingsActivity extends AppCompatActivity {
         BoardTheme[] boardThemes = BoardTheme.values();
         String[] boardNames = new String[boardThemes.length];
         for (int i = 0; i < boardThemes.length; i++) boardNames[i] = boardThemes[i].getDisplayName();
-        ArrayAdapter<String> boardAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, boardNames);
+        ArrayAdapter<String> boardAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, boardNames);
+        boardAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinnerBoardTheme.setAdapter(boardAdapter);
 
         TokenTheme[] tokenThemes = TokenTheme.values();
         String[] tokenNames = new String[tokenThemes.length];
         for (int i = 0; i < tokenThemes.length; i++) tokenNames[i] = tokenThemes[i].getDisplayName();
-        ArrayAdapter<String> tokenAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, tokenNames);
+        ArrayAdapter<String> tokenAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, tokenNames);
+        tokenAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinnerTokenTheme.setAdapter(tokenAdapter);
 
         DiceTheme[] diceThemes = DiceTheme.values();
         String[] diceNames = new String[diceThemes.length];
         for (int i = 0; i < diceThemes.length; i++) diceNames[i] = diceThemes[i].getDisplayName();
-        ArrayAdapter<String> diceAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, diceNames);
+        ArrayAdapter<String> diceAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, diceNames);
+        diceAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinnerDiceTheme.setAdapter(diceAdapter);
     }
 
