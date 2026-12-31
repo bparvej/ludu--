@@ -2,6 +2,7 @@ package com.ludubhai.game.ads;
 
 import android.app.Activity;
 import android.content.Context;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,15 +72,43 @@ public class AdManager {
         }
     }
 
+    private AdSize getAdSize(Context context, ViewGroup container) {
+        try {
+            int padding = 0;
+            if (container != null) {
+                padding = container.getPaddingLeft() + container.getPaddingRight();
+            }
+            DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+            int widthPixels = (container != null && container.getWidth() > 0) ? container.getWidth() : displayMetrics.widthPixels;
+            int adWidth = (int) ((widthPixels - padding) / displayMetrics.density);
+            return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, Math.max(320, adWidth));
+        } catch (Exception e) {
+            return AdSize.BANNER;
+        }
+    }
+
     public void loadBannerAd(Context context, ViewGroup container) {
         if (container == null) return;
         try {
             AdView adView = new AdView(context);
             adView.setAdUnitId(BANNER_AD_UNIT_ID);
-            adView.setAdSize(AdSize.BANNER);
+            adView.setAdSize(getAdSize(context, container));
 
             container.removeAllViews();
             container.addView(adView);
+
+            adView.setAdListener(new com.google.android.gms.ads.AdListener() {
+                @Override
+                public void onAdLoaded() {
+                    Log.d(TAG, "Banner Ad loaded successfully.");
+                    container.setVisibility(View.VISIBLE);
+                }
+
+                @Override
+                public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                    Log.e(TAG, "Banner Ad failed to load. Code: " + loadAdError.getCode() + " - " + loadAdError.getMessage());
+                }
+            });
 
             AdRequest adRequest = new AdRequest.Builder().build();
             adView.loadAd(adRequest);
